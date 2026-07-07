@@ -70,7 +70,7 @@ def _nested_get(unit: dict[str, Any], key: str) -> float | None:
         return float(unit[key])
     perf = unit.get("performance_range") or {}
     mapping = {
-        "cooling_capacity_kw": ["cooling_capacity_kw", "total_cooling_kw"],
+        "cooling_capacity_kw": ["cooling_capacity_kw", "cooling_capacity_kW", "total_cooling_kw"],
         "supply_air_ls": ["supply_air_ls", "airflow_ls"],
         "flow_ls": ["flow_ls", "evap_fluid_flow_ls"],
         "head_m": ["head_m"],
@@ -89,6 +89,16 @@ def _nested_get(unit: dict[str, Any], key: str) -> float | None:
 def _nested_ge(unit: dict[str, Any], key: str, required: float) -> bool:
     v = _nested_get(unit, key)
     return v is not None and v >= required
+
+
+def _positive_float(value: Any) -> float | None:
+    if value in (None, ""):
+        return None
+    try:
+        parsed = float(value)
+    except (TypeError, ValueError):
+        return None
+    return parsed if parsed > 0 else None
 
 
 def group_sum_spaces(spaces: list[dict[str, Any]], key: str, field: str) -> dict[str, dict[str, float]]:
@@ -150,9 +160,9 @@ def select_chillers(total_cooling_kw: float, config: dict[str, Any]) -> dict[str
         chiller_file = "CHILLER_vendor_catalogue.json"
     cat = load_catalogue(config, chiller_file)
     units = cat.get("units", [])
-    max_kw = max(float(u.get("cooling_capacity_kw") or 0) for u in units)
+    max_kw = max((_nested_get(u, "cooling_capacity_kw") or 0) for u in units)
     count = math.ceil(total_cooling_kw / max_kw) if max_kw else 0
-    max_model = max(units, key=lambda u: float(u.get("cooling_capacity_kw") or 0))
+    max_model = max(units, key=lambda u: _nested_get(u, "cooling_capacity_kw") or 0)
     return {
         "schedule": "SCHEDULE OF AIR COOLED WATER CHILLER",
         "total_cooling_kw": total_cooling_kw,
@@ -162,6 +172,18 @@ def select_chillers(total_cooling_kw: float, config: dict[str, Any]) -> dict[str
         "flow_ls_per_unit": max_model.get("evap_fluid_flow_ls"),
         "rows": [f"CH-{i:02d}" for i in range(1, count + 1)],
     }
+
+
+def pick_pump(units: list[dict[str, Any]], flow_ls: float, head_m: float) -> dict[str, Any] | None:
+    candidates = [
+        u for u in units
+        if (_nested_get(u, "flow_ls") or 0) >= flow_ls
+        and (_nested_get(u, "head_m") or 0) >= head_m
+    ]
+    if not candidates:
+        return None
+    candidates.sort(key=lambda u: (_nested_get(u, "flow_ls") or 1e9, _nested_get(u, "head_m") or 1e9))
+    return candidates[0]
 
 
 def select_chw_pumps(chiller: dict[str, Any], config: dict[str, Any]) -> list[dict]:
@@ -185,24 +207,43 @@ def select_chw_pumps(chiller: dict[str, Any], config: dict[str, Any]) -> list[di
 
     if chw["type"] == "primary_secondary":
         for role, head_key in [("primary", "pump_head_primary_m"), ("secondary", "pump_head_secondary_m")]:
-            head = float(chw.get(head_key) or 0)
-            model = pick_next_size_up(units, total_flow, "flow_ls") or pick_next_size_up(units, head, "head_m")
+            head = _positive_float(chw.get(head_key))
+            if head is None:
+                pumps.append({
+                    "role": role,
+                    "status": "pending_user_input",
+                    "questions": [f"Suggested {role} CHW pump head in metres?"],
+                    "required_flow_ls": total_flow,
+                })
+                continue
+            model = pick_pump(units, total_flow, head)
+            status = "catalogue_undersized" if model is None else None
             pumps.append({
                 "schedule": "SCHEDULE OF CHILLED WATER PUMPS",
                 "role": role,
                 "required_flow_ls": total_flow,
                 "required_head_m": head,
                 "selected": model and {"brand": model.get("brand"), "model": model.get("model")},
+                **({"status": status, "message": "No JADC pump catalogue row meets required flow and head"} if status else {}),
             })
     else:
-        head = float(chw.get("pump_head_m") or 0)
-        model = pick_next_size_up(units, total_flow, "flow_ls")
+        head = _positive_float(chw.get("pump_head_m"))
+        if head is None:
+            return [{
+                "role": "variable_primary",
+                "status": "pending_user_input",
+                "questions": ["Suggested variable-primary CHW pump head in metres?"],
+                "required_flow_ls": total_flow,
+            }]
+        model = pick_pump(units, total_flow, head)
+        status = "catalogue_undersized" if model is None else None
         pumps.append({
             "schedule": "SCHEDULE OF CHILLED WATER PUMPS",
             "role": "variable_primary",
             "required_flow_ls": total_flow,
             "required_head_m": head,
             "selected": model and {"brand": model.get("brand"), "model": model.get("model")},
+            **({"status": status, "message": "No JADC pump catalogue row meets required flow and head"} if status else {}),
         })
     return pumps
 
@@ -253,27 +294,39 @@ def select_smoke_fans(smoke_zones: list[dict], config: dict[str, Any]) -> list[d
     for zone in smoke_zones:
         zid = zone["zone"]
         zcfg = cfg.get(zid)
+        missing_questions: list[str] = []
         if not zcfg:
+            missing_questions = [
+                f"How many SMEF for {zid}?",
+                f"SMEF static pressure (Pa) for {zid}?",
+                f"How many SMAF for {zid}?",
+                f"SMAF static pressure (Pa) for {zid}?",
+            ]
+        else:
+            if _positive_float(zcfg.get("smef_count")) is None:
+                missing_questions.append(f"How many SMEF for {zid}?")
+            if _positive_float(zcfg.get("smef_static_pa")) is None:
+                missing_questions.append(f"SMEF static pressure (Pa) for {zid}?")
+            if _positive_float(zcfg.get("smaf_count")) is None:
+                missing_questions.append(f"How many SMAF for {zid}?")
+            if _positive_float(zcfg.get("smaf_static_pa")) is None:
+                missing_questions.append(f"SMAF static pressure (Pa) for {zid}?")
+        if missing_questions:
             results.append({
                 "zone": zid,
                 "status": "pending_user_input",
-                "questions": [
-                    f"How many SMEF for {zid}?",
-                    f"SMEF static pressure (Pa) for {zid}?",
-                    f"How many SMAF for {zid}?",
-                    f"SMAF static pressure (Pa) for {zid}?",
-                ],
+                "questions": missing_questions,
             })
             continue
 
         se_total = float(zone.get("smoke_extraction_ls") or 0)
         ma_total = float(zone.get("makeup_air_ls") or 0)
-        smef_n = max(1, int(zcfg["smef_count"]))
-        smaf_n = max(1, int(zcfg["smaf_count"]))
+        smef_n = int(_positive_float(zcfg.get("smef_count")) or 1)
+        smaf_n = int(_positive_float(zcfg.get("smaf_count")) or 1)
         smef_duty = se_total / smef_n
         smaf_duty = ma_total / smaf_n
-        smef = pick_fan(smef_cat.get("units", []), smef_duty, float(zcfg["smef_static_pa"]))
-        smaf = pick_fan(smaf_cat.get("units", []), smaf_duty, float(zcfg["smaf_static_pa"]))
+        smef = pick_fan(smef_cat.get("units", []), smef_duty, _positive_float(zcfg.get("smef_static_pa")) or 0)
+        smaf = pick_fan(smaf_cat.get("units", []), smaf_duty, _positive_float(zcfg.get("smaf_static_pa")) or 0)
         results.append({
             "zone": zid,
             "smef": {"duty_ls": smef_duty, "count": smef_n, "selected": smef and {"brand": smef.get("brand"), "model": smef.get("model")}},
@@ -296,8 +349,8 @@ def select_ventilation_fans(vent_fans: list[dict], config: dict[str, Any]) -> li
     for fan in vent_fans:
         fan_no = fan["fan_no"]
         required_ls = float(fan.get("extract_air_ls") or 0)
-        esp = float((vcfg.get(fan_no) or {}).get("esp_pa") or default_esp)
-        if not esp:
+        esp = _positive_float((vcfg.get(fan_no) or {}).get("esp_pa")) or _positive_float(default_esp)
+        if esp is None:
             results.append({
                 "fan_no": fan_no,
                 "status": "pending_user_input",
