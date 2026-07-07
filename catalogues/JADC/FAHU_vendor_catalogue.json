@@ -1,288 +1,252 @@
 {
   "equipment_type": "FAHU",
-  "source_project": "JADC",
-  "description": "100% Fresh Air Handling Units with enthalpy-wheel energy recovery plus chilled-water cooling coils, extracted from vendor selection-software printouts (Carrier AiroVision) for the Jebel Ali Data Centre (JADC) project.",
-  "source_folder": "03-JADC/FAHUs",
-  "generated_date": "2026-07-05",
-  "unit_count": 4,
-  "archived_duplicates": [],
+  "source_project": "KCS-MZA",
+  "description": "MEKAR Pro Air Evolution FAHUs for Khalifa City School. Extracted from Data sheet-FAHU-KHALIFA CITY SCHOOL.pdf (Offer 7386-24, 14-Nov-2024).",
+  "source_folder": "01-KCS/MEP Calculations/01-HVAC/Selections/20241114 MEKAR",
+  "source_pdf": "D:\\Recovered Data\\06-All Companies I worked with\\IMPLEMENT ENGINEERING CONSULTANTS\\01-Projects\\01-KCS\\MEP Calculations\\01-HVAC\\Selections\\20241114 MEKAR\\Data sheet-FAHU-KHALIFA CITY SCHOOL.pdf",
+  "generated_date": "2026-07-07",
+  "vendor": "MEKAR srl",
+  "unit_count": 6,
   "data_integrity_notes": [
-    "All 4 source PDFs have the same repeated-glyph text-rendering artifact as ADM-AHU-1.pdf. All values here were extracted using position-based character deduplication (exact glyph coordinates), not the flawed regex run-collapse used in the very first CRAH/AHU pass — see AHU catalogue data_integrity_notes for the full explanation.",
-    "CORRECTION (2026-07-06): the original pass modeled each unit's coil section as a single 'chw_coil' object using only the Pre-Cool Entering Air point, mislabeled as the coil's own entering condition, and omitted the other 3 psychrometric points. Each unit's coil is actually a Horseshoe Heat Pipe (HSHP) — a wraparound heat-pipe arrangement with 4 distinct points: Pre-Cool Entering (fresh air as it arrives), Pre-Cool Leaving (air after the heat-pipe pre-cool stage, entering the CHW coil), Re-Heat Entering (air leaving the CHW coil), and Re-Heat Leaving (final supply air after heat-pipe re-heat). Replaced 'chw_coil' with a complete 'hshp' object per unit, re-extracted from the source PDFs' HORSESHOE HEAT PIPE (HSHP) section.",
-    "CORRECTION (2026-07-06, part 2): the original 'energy_recovery_wheel' object made the same class of error — it captured only 2 of the wheel's 4 psychrometric points ('outdoor_air_entering' and a mislabeled 'exhaust_air_entering' that was actually the EXHAUST AIR SIDE reading, i.e. the return-path air LEAVING the wheel, not entering it). The vendor sheet's heat-wheel diagram has 4 quadrants: FRESH AIR SIDE (outdoor air entering the supply path), SUPPLY AIR SIDE (air leaving the supply path into the HSHP/AHU — this leaving condition is identical to the HSHP's own 'pre_cool_entering_air' point, confirming the airflow sequence), RETURN AIR SIDE (room return air entering the exhaust path), and EXHAUST AIR SIDE (air leaving the exhaust path to atmosphere). Replaced the 2-point object with a complete 4-point structure: 'fresh_air_entering', 'supply_air_leaving', 'return_air_entering', 'exhaust_air_leaving'."
+    "Single source PDF only: Data sheet-FAHU-KHALIFA CITY SCHOOL.pdf.",
+    "Cooling duty for plant total = COOLING COIL Total capacity (kW).",
+    "Airflow: m3/h converted to l/s (divide by 3.6).",
+    "Units: FAHU-15(A)&(B), FAHU-17, FAHU-19, FAHU-20, FAHU-21, FAHU-23."
   ],
   "units": [
     {
-      "brand": "Carrier",
-      "model": "39HQM 1108",
-      "tag": "FAHU-ADM-1",
-      "source_file": "FAHUs/FAHU-ADM-1(TE).pdf",
-      "project_reference": "FAHU-V3.2 / Jebel Ali Data Centre - Admin Building",
-      "type": "100% Fresh Air Handling Unit with enthalpy wheel energy recovery + CHW cooling coil",
-      "weight_kg": 1314.0,
+      "brand": "MEKAR",
+      "model": "23MK-60-032036",
+      "tag": "FAHU-21",
+      "source_file": "Data sheet-FAHU-KHALIFA CITY SCHOOL.pdf",
+      "project_reference": "Khalifa City School / KCS-MZA",
+      "type": "100% Fresh Air Handling Unit with sorption energy recovery wheel + CHW cooling coil",
+      "weight_kg": 2488.7,
       "dimensions_mm": {
-        "height": 2856,
-        "width": 1858,
-        "length": 4454
+        "length": 4725.0,
+        "width": null,
+        "height": 3195.0
       },
-      "supply_air_flow_ls": 3805.0,
+      "supply_air_flow_ls": 4231.94,
+      "supply_air_flow_m3h": 15235.0,
+      "exhaust_air_flow_ls": 3571.94,
+      "exhaust_air_flow_m3h": 12859.0,
       "fresh_air_pct": 100,
-      "exhaust_air_flow_ls": 2330.0,
+      "cooling_capacity_kw": 290.0,
       "energy_recovery_wheel": {
-        "brand": "Hoval Enventus",
-        "type": "Sorption enthalpy wheel",
-        "model": "HM1-NL-WV-1495-CS-K3-DU-5",
-        "fresh_air_entering": {"db_C": 34.0, "wb_C": 32.6, "rh_pct": 90.76, "airflow_ls": 4033.30},
-        "supply_air_leaving": {"db_C": 30.9, "wb_C": 28.1, "rh_pct": 80.87, "airflow_ls": 3805.00},
-        "return_air_entering": {"db_C": 28.0, "wb_C": 18.5, "rh_pct": 39.98, "airflow_ls": 2330.00},
-        "exhaust_air_leaving": {"db_C": 33.0, "wb_C": 28.2, "rh_pct": 70.12, "airflow_ls": 2469.80},
-        "total_capacity_enthalpy_kW": 109.1,
-        "sensible_capacity_kW": 14.3,
-        "temperature_efficiency_pct": 51.8,
-        "humidity_efficiency_pct": 37.1,
-        "motor_power_kW": 0.18
+        "brand": "MEKAR / Sorption",
+        "model": "HRW-1600 TYPE : EZ-200(1.65) Sorption Wheel DEPTH: 200 mm",
+        "total_effectiveness_pct": 81.0
       },
       "hshp": {
-        "coil_code": "28HPCW-1/2-6-12-1-GI-F-Steel Threaded-GI-Al-88.9(3)-1143-1489-1108",
-        "brand": "SPC",
-        "rows": 3,
-        "fpi": 12,
-        "pre_cool_entering_air": {"db_C": 30.9, "wb_C": 28.1, "rh_pct": 80.88},
-        "pre_cool_leaving_air": {"db_C": 26.9, "wb_C": 26.3, "rh_pct": 95.00},
-        "re_heat_entering_air": {"db_C": 12.7, "wb_C": 12.7, "rh_pct": 100.00},
-        "re_heat_leaving_air": {"db_C": 20.7, "wb_C": 15.7, "rh_pct": 60.30},
-        "water_side": {"entering_temp_C": 8, "leaving_temp_C": 14, "flow_rate_ls": 7.82, "pressure_drop_kPa": 28.36},
-        "airflow_ls": 3805.0,
-        "face_velocity_ms": 1.80,
-        "effectiveness_pct": 44.10,
-        "total_capacity_kW": 201.39,
-        "sensible_capacity_kW": 62.08,
-        "pre_cool_saving_kW": 37.54,
-        "re_heat_saving_kW": 37.54
+        "total_capacity_kW": 290.0,
+        "sensible_capacity_kW": 89.9,
+        "airflow_ls": 4231.94
       },
       "supply_fan": {
-        "fan_code": "RDY500-R",
-        "type": "Backward",
-        "rated_power_kW": 7.5,
-        "shaft_power_kW": 4.96,
-        "esp_Pa": 300,
-        "airflow_ls": 3805.0,
-        "power_supply": "415V/3ph/50Hz"
+        "esp_Pa": 500.0
       },
       "exhaust_fan": {
-        "fan_code": "RDY500-R",
-        "type": "Backward",
-        "rated_power_kW": 2.2,
-        "shaft_power_kW": 1.67,
-        "esp_Pa": 300,
-        "airflow_ls": 2469.8,
-        "power_supply": "415V/3ph/50Hz"
+        "esp_Pa": 500.0
       },
-      "notes": "Serves the Admin building. Extracted with position-based character dedup (see AHU catalogue data_integrity_notes) — same source rendering artifact as ADM-AHU-1."
+      "total_electrical_power_kW": 23.47,
+      "offer_reference": "MEKAR Offer 7386-24",
+      "saved_date": "2024-11-14"
     },
     {
-      "brand": "Carrier",
-      "model": "39HQM 0906",
-      "tag": "FAHU-IT-1",
-      "source_file": "FAHUs/FAHU-IT-1(TE).pdf",
-      "project_reference": "FAHU-V3.2 / Jebel Ali Data Centre - IT Building",
-      "type": "100% Fresh Air Handling Unit with enthalpy wheel energy recovery + CHW cooling coil",
-      "weight_kg": 987.1,
+      "brand": "MEKAR",
+      "model": "23MK-60-032036",
+      "tag": "FAHU-20",
+      "source_file": "Data sheet-FAHU-KHALIFA CITY SCHOOL.pdf",
+      "project_reference": "Khalifa City School / KCS-MZA",
+      "type": "100% Fresh Air Handling Unit with sorption energy recovery wheel + CHW cooling coil",
+      "weight_kg": 2488.7,
       "dimensions_mm": {
-        "height": 2216,
-        "width": 1538,
-        "length": 4454
+        "length": 4725.0,
+        "width": null,
+        "height": 3195.0
       },
-      "supply_air_flow_ls": 2330.0,
+      "supply_air_flow_ls": 4296.94,
+      "supply_air_flow_m3h": 15469.0,
+      "exhaust_air_flow_ls": 3636.11,
+      "exhaust_air_flow_m3h": 13090.0,
       "fresh_air_pct": 100,
-      "exhaust_air_flow_ls": 2100.0,
+      "cooling_capacity_kw": 309.0,
       "energy_recovery_wheel": {
-        "brand": "Hoval Enventus",
-        "type": "Sorption enthalpy wheel",
-        "model": "HM1-NL-WV-1295-CS-K3-DU-5",
-        "fresh_air_entering": {"db_C": 34.0, "wb_C": 32.6, "rh_pct": 90.76, "airflow_ls": 2469.80},
-        "supply_air_leaving": {"db_C": 30.1, "wb_C": 25.6, "rh_pct": 69.90, "airflow_ls": 2330.00},
-        "return_air_entering": {"db_C": 28.0, "wb_C": 18.0, "rh_pct": 37.38, "airflow_ls": 2100.00},
-        "exhaust_air_leaving": {"db_C": 32.3, "wb_C": 28.0, "rh_pct": 72.10, "airflow_ls": 2226.00},
-        "total_capacity_enthalpy_kW": 98.4,
-        "sensible_capacity_kW": 11.0,
-        "temperature_efficiency_pct": 65.0,
-        "humidity_efficiency_pct": 54.4,
-        "motor_power_kW": 0.18
+        "brand": "MEKAR / Sorption",
+        "model": "HRW-1600 TYPE : EZ-200(1.65) Sorption Wheel DEPTH: 200 mm",
+        "total_effectiveness_pct": 80.8
       },
       "hshp": {
-        "coil_code": "28HPCW-1/2-8-12-1---GI---F-Steel Threaded-GI-Al-48.3 (1½)-826-1199-0906",
-        "brand": "SPC",
-        "rows": 3,
-        "fpi": 12,
-        "pre_cool_entering_air": {"db_C": 30.1, "wb_C": 25.6, "rh_pct": 69.91},
-        "pre_cool_leaving_air": {"db_C": 24.5, "wb_C": 23.9, "rh_pct": 95.00},
-        "re_heat_entering_air": {"db_C": 15.0, "wb_C": 15.0, "rh_pct": 100.00},
-        "re_heat_leaving_air": {"db_C": 21.6, "wb_C": 17.3, "rh_pct": 66.25},
-        "water_side": {"entering_temp_C": 9, "leaving_temp_C": 18, "flow_rate_ls": 2.13, "pressure_drop_kPa": 5.58},
-        "airflow_ls": 2330.0,
-        "face_velocity_ms": 1.83,
-        "effectiveness_pct": 43.96,
-        "total_capacity_kW": 81.29,
-        "sensible_capacity_kW": 25.77,
-        "pre_cool_saving_kW": 19.07,
-        "re_heat_saving_kW": 19.07
+        "total_capacity_kW": 309.0,
+        "sensible_capacity_kW": 95.8,
+        "airflow_ls": 4296.94
       },
       "supply_fan": {
-        "fan_code": "ADY355-R",
-        "type": "Forward",
-        "rated_power_kW": 5.5,
-        "shaft_power_kW": 4.26,
-        "esp_Pa": 300,
-        "airflow_ls": 2330.0,
-        "power_supply": "415V/3ph/50Hz"
+        "esp_Pa": 500.0
       },
       "exhaust_fan": {
-        "fan_code": "ADY355-R",
-        "type": "Forward",
-        "rated_power_kW": 3.0,
-        "shaft_power_kW": 2.02,
-        "esp_Pa": 250,
-        "airflow_ls": 2226.0,
-        "power_supply": "415V/3ph/50Hz"
+        "esp_Pa": 500.0
       },
-      "notes": "Serves the IT/Data Hall building. Extracted with position-based character dedup."
+      "total_electrical_power_kW": 23.47,
+      "offer_reference": "MEKAR Offer 7386-24",
+      "saved_date": "2024-11-14"
     },
     {
-      "brand": "Carrier",
-      "model": "39HQM 0906",
-      "tag": "FAHU-IT-2",
-      "source_file": "FAHUs/FAHU-IT-2(TE).pdf",
-      "project_reference": "FAHU-V3.2 / Jebel Ali Data Centre - IT Building",
-      "type": "100% Fresh Air Handling Unit with enthalpy wheel energy recovery + CHW cooling coil",
-      "weight_kg": 987.1,
+      "brand": "MEKAR",
+      "model": "23MK-60-029039",
+      "tag": "FAHU-15(A) & (B)",
+      "source_file": "Data sheet-FAHU-KHALIFA CITY SCHOOL.pdf",
+      "project_reference": "Khalifa City School / KCS-MZA",
+      "type": "100% Fresh Air Handling Unit with sorption energy recovery wheel + CHW cooling coil",
+      "weight_kg": 2308.4,
       "dimensions_mm": {
-        "height": 2216,
-        "width": 1538,
-        "length": 4454
+        "length": 4950.0,
+        "width": 1845.0,
+        "height": 2835.0
       },
-      "supply_air_flow_ls": 2285.0,
+      "supply_air_flow_ls": 4393.06,
+      "supply_air_flow_m3h": 15815.0,
+      "exhaust_air_flow_ls": 4138.89,
+      "exhaust_air_flow_m3h": 14900.0,
       "fresh_air_pct": 100,
-      "exhaust_air_flow_ls": 2100.0,
+      "cooling_capacity_kw": 259.7,
       "energy_recovery_wheel": {
-        "brand": "Hoval Enventus",
-        "type": "Sorption enthalpy wheel",
-        "model": "HM1-NL-WV-1295-CS-K3-DU-5",
-        "fresh_air_entering": {"db_C": 34.0, "wb_C": 32.6, "rh_pct": 90.76, "airflow_ls": 2422.10},
-        "supply_air_leaving": {"db_C": 30.1, "wb_C": 25.5, "rh_pct": 69.22, "airflow_ls": 2285.00},
-        "return_air_entering": {"db_C": 28.0, "wb_C": 18.0, "rh_pct": 37.38, "airflow_ls": 2100.00},
-        "exhaust_air_leaving": {"db_C": 32.3, "wb_C": 28.0, "rh_pct": 72.21, "airflow_ls": 2226.00},
-        "total_capacity_enthalpy_kW": 98.4,
-        "sensible_capacity_kW": 10.9,
-        "temperature_efficiency_pct": 65.8,
-        "humidity_efficiency_pct": 55.5,
-        "motor_power_kW": 0.18
+        "brand": "MEKAR / Sorption",
+        "model": "HRW-1100 TYPE : EZ-200(1.65) Sorption Wheel DEPTH: 200 mm",
+        "total_effectiveness_pct": 82.1
       },
       "hshp": {
-        "coil_code": "28HPCW-1/2-8-12-1---GI---F-Steel Threaded-GI-Al-48.3 (1½)-826-1199-0906",
-        "brand": "SPC",
-        "rows": 3,
-        "fpi": 12,
-        "pre_cool_entering_air": {"db_C": 30.1, "wb_C": 25.5, "rh_pct": 69.23},
-        "pre_cool_leaving_air": {"db_C": 24.4, "wb_C": 23.8, "rh_pct": 95.00},
-        "re_heat_entering_air": {"db_C": 15.0, "wb_C": 15.0, "rh_pct": 100.00},
-        "re_heat_leaving_air": {"db_C": 21.6, "wb_C": 17.3, "rh_pct": 66.10},
-        "water_side": {"entering_temp_C": 9, "leaving_temp_C": 18, "flow_rate_ls": 2.05, "pressure_drop_kPa": 5.25},
-        "airflow_ls": 2285.0,
-        "face_velocity_ms": 1.79,
-        "effectiveness_pct": 44.13,
-        "total_capacity_kW": 78.55,
-        "sensible_capacity_kW": 24.99,
-        "pre_cool_saving_kW": 18.78,
-        "re_heat_saving_kW": 18.78
+        "total_capacity_kW": 259.7,
+        "sensible_capacity_kW": 98.7,
+        "airflow_ls": 4393.06
       },
       "supply_fan": {
-        "fan_code": "ADY355-R",
-        "type": "Forward",
-        "rated_power_kW": 5.5,
-        "shaft_power_kW": 4.21,
-        "esp_Pa": 300,
-        "airflow_ls": 2285.0,
-        "power_supply": "415V/3ph/50Hz"
+        "esp_Pa": 500.0
       },
       "exhaust_fan": {
-        "fan_code": "ADY355-R",
-        "type": "Forward",
-        "rated_power_kW": 3.0,
-        "shaft_power_kW": 2.01,
-        "esp_Pa": 250,
-        "airflow_ls": 2226.0,
-        "power_supply": "415V/3ph/50Hz"
+        "esp_Pa": 500.0
       },
-      "notes": "Serves the IT/Data Hall building (second unit, near-identical to FAHU-IT-1 but a distinct duty point — not a duplicate). Extracted with position-based character dedup."
+      "total_electrical_power_kW": 24.09,
+      "offer_reference": "MEKAR Offer 7386-24",
+      "saved_date": "2024-11-14"
     },
     {
-      "brand": "Carrier",
-      "model": "39HQM 0706",
-      "tag": "FAHU-SB-1",
-      "source_file": "FAHUs/FAHU-SB-1(TE).pdf",
-      "project_reference": "FAHU-V3.2 / Jebel Ali Data Centre - Server Building",
-      "type": "100% Fresh Air Handling Unit with enthalpy wheel energy recovery + CHW cooling coil",
-      "weight_kg": 790.6,
+      "brand": "MEKAR",
+      "model": "23MK-60-032036",
+      "tag": "FAHU-19",
+      "source_file": "Data sheet-FAHU-KHALIFA CITY SCHOOL.pdf",
+      "project_reference": "Khalifa City School / KCS-MZA",
+      "type": "100% Fresh Air Handling Unit with sorption energy recovery wheel + CHW cooling coil",
+      "weight_kg": 2488.7,
       "dimensions_mm": {
-        "height": 2216,
-        "width": 1218,
-        "length": 4454
+        "length": 4725.0,
+        "width": null,
+        "height": 3195.0
       },
-      "supply_air_flow_ls": 1805.0,
+      "supply_air_flow_ls": 4430.0,
+      "supply_air_flow_m3h": 15948.0,
+      "exhaust_air_flow_ls": 3755.0,
+      "exhaust_air_flow_m3h": 13518.0,
       "fresh_air_pct": 100,
-      "exhaust_air_flow_ls": 1450.0,
+      "cooling_capacity_kw": 316.0,
       "energy_recovery_wheel": {
-        "brand": "Hoval Enventus",
-        "type": "Sorption enthalpy wheel",
-        "model": "HM1-NL-WV-0975-CS-K3-DU-5",
-        "fresh_air_entering": {"db_C": 34.0, "wb_C": 32.6, "rh_pct": 90.76, "airflow_ls": 1913.30},
-        "supply_air_leaving": {"db_C": 30.0, "wb_C": 27.9, "rh_pct": 85.68, "airflow_ls": 1805.00},
-        "return_air_entering": {"db_C": 27.0, "wb_C": 19.6, "rh_pct": 50.46, "airflow_ls": 1450.00},
-        "exhaust_air_leaving": {"db_C": 32.0, "wb_C": 27.3, "rh_pct": 69.89, "airflow_ls": 1537.00},
-        "total_capacity_enthalpy_kW": 53.5,
-        "sensible_capacity_kW": 8.9,
-        "temperature_efficiency_pct": 57.9,
-        "humidity_efficiency_pct": 40.1,
-        "motor_power_kW": 0.04
+        "brand": "MEKAR / Sorption",
+        "model": "HRW-1600 TYPE : EZ-200(1.65) Sorption Wheel DEPTH: 200 mm",
+        "total_effectiveness_pct": 80.5
       },
       "hshp": {
-        "coil_code": "28HPCW-1/2-8-12-1---GI---F-Steel Threaded-GI-Al-48.3 (1½)-826-889-0706",
-        "brand": "SPC",
-        "rows": 3,
-        "fpi": 12,
-        "pre_cool_entering_air": {"db_C": 30.0, "wb_C": 27.9, "rh_pct": 85.68},
-        "pre_cool_leaving_air": {"db_C": 27.2, "wb_C": 26.5, "rh_pct": 95.00},
-        "re_heat_entering_air": {"db_C": 15.4, "wb_C": 15.4, "rh_pct": 100.00},
-        "re_heat_leaving_air": {"db_C": 21.8, "wb_C": 17.7, "rh_pct": 67.38},
-        "water_side": {"entering_temp_C": 9, "leaving_temp_C": 18, "flow_rate_ls": 2.12, "pressure_drop_kPa": 4.32},
-        "airflow_ls": 1805.0,
-        "face_velocity_ms": 1.82,
-        "effectiveness_pct": 43.98,
-        "total_capacity_kW": 82.16,
-        "sensible_capacity_kW": 24.17,
-        "pre_cool_saving_kW": 14.22,
-        "re_heat_saving_kW": 14.22
+        "total_capacity_kW": 316.0,
+        "sensible_capacity_kW": 98.0,
+        "airflow_ls": 4430.0
       },
       "supply_fan": {
-        "fan_code": "ADY315-R",
-        "type": "Forward",
-        "rated_power_kW": 5.5,
-        "shaft_power_kW": 3.88,
-        "esp_Pa": 300,
-        "airflow_ls": 1805.0,
-        "power_supply": "415V/3ph/50Hz"
+        "esp_Pa": 500.0
       },
       "exhaust_fan": {
-        "fan_code": "ADY315-R",
-        "type": "Forward",
-        "rated_power_kW": 2.2,
-        "shaft_power_kW": 1.53,
-        "esp_Pa": 250,
-        "airflow_ls": 1537.0,
-        "power_supply": "415V/3ph/50Hz"
+        "esp_Pa": 500.0
       },
-      "notes": "Serves the Server Building. Extracted with position-based character dedup."
+      "total_electrical_power_kW": 23.47,
+      "offer_reference": "MEKAR Offer 7386-24",
+      "saved_date": "2024-11-14"
+    },
+    {
+      "brand": "MEKAR",
+      "model": "23MK-60-040049",
+      "tag": "FAHU-23",
+      "source_file": "Data sheet-FAHU-KHALIFA CITY SCHOOL.pdf",
+      "project_reference": "Khalifa City School / KCS-MZA",
+      "type": "100% Fresh Air Handling Unit with sorption energy recovery wheel + CHW cooling coil",
+      "weight_kg": 3436.1,
+      "dimensions_mm": {
+        "length": 4770.0,
+        "width": 2295.0,
+        "height": 3915.0
+      },
+      "supply_air_flow_ls": 8218.06,
+      "supply_air_flow_m3h": 29585.0,
+      "exhaust_air_flow_ls": 8218.06,
+      "exhaust_air_flow_m3h": 29585.0,
+      "fresh_air_pct": 100,
+      "cooling_capacity_kw": 489.9,
+      "energy_recovery_wheel": {
+        "brand": "MEKAR / Sorption",
+        "model": "HRW-1200 TYPE : EZ-200(1.65) Sorption Wheel DEPTH: 200 mm",
+        "total_effectiveness_pct": 71.8
+      },
+      "hshp": {
+        "total_capacity_kW": 489.9,
+        "sensible_capacity_kW": 181.2,
+        "airflow_ls": 8218.06
+      },
+      "supply_fan": {
+        "esp_Pa": 500.0
+      },
+      "exhaust_fan": {
+        "esp_Pa": 500.0
+      },
+      "total_electrical_power_kW": 52.18,
+      "offer_reference": "MEKAR Offer 7386-24",
+      "saved_date": "2024-11-14"
+    },
+    {
+      "brand": "MEKAR",
+      "model": "23MK-60-050063",
+      "tag": "FAHU-17",
+      "source_file": "Data sheet-FAHU-KHALIFA CITY SCHOOL.pdf",
+      "project_reference": "Khalifa City School / KCS-MZA",
+      "type": "100% Fresh Air Handling Unit with sorption energy recovery wheel + CHW cooling coil",
+      "weight_kg": 5379.9,
+      "dimensions_mm": {
+        "length": 5355.0,
+        "width": 2925.0,
+        "height": 4815.0
+      },
+      "supply_air_flow_ls": 13793.89,
+      "supply_air_flow_m3h": 49658.0,
+      "exhaust_air_flow_ls": 13793.89,
+      "exhaust_air_flow_m3h": 49658.0,
+      "fresh_air_pct": 100,
+      "cooling_capacity_kw": 936.7,
+      "energy_recovery_wheel": {
+        "brand": "MEKAR / Sorption",
+        "model": "HRW-1600 TYPE : EZ-200(1.65) Sorption Wheel DEPTH: 200 mm",
+        "total_effectiveness_pct": 72.5
+      },
+      "hshp": {
+        "total_capacity_kW": 936.7,
+        "sensible_capacity_kW": 290.3,
+        "airflow_ls": 13793.89
+      },
+      "supply_fan": {
+        "esp_Pa": 500.0
+      },
+      "exhaust_fan": {
+        "esp_Pa": 500.0
+      },
+      "total_electrical_power_kW": 74.77,
+      "offer_reference": "MEKAR Offer 7386-24",
+      "saved_date": "2024-11-14"
     }
   ]
 }

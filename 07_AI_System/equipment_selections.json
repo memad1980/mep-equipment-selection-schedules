@@ -1,13 +1,13 @@
 {
   "project": "KCS-MZA-ZZ-M3-HV-MDL-01001",
   "summary": {
-    "total_plant_cooling_kw": 201.39,
+    "total_plant_cooling_kw": 489.9,
     "cooling_from_ahu_fcu_kw": 0.0,
-    "cooling_from_fahu_kw": 201.39,
+    "cooling_from_fahu_kw": 489.9,
     "chiller_count": 0,
     "vav_row_count": 8,
     "fahu_row_count": 1,
-    "pending_user_input_count": 1
+    "pending_user_input_count": 0
   },
   "ahu": [],
   "fcu": [],
@@ -24,20 +24,18 @@
         "governing_airflow_ls": 5110.0
       },
       "selected": {
-        "brand": "Carrier",
-        "model": "39HQM 1108",
-        "tag": "FAHU-ADM-1",
-        "supply_air_flow_ls": 3805.0,
-        "exhaust_air_flow_ls": 2330.0,
-        "cooling_kw": 201.39
-      },
-      "status": "catalogue_undersized",
-      "message": "No JADC FAHU meets 5110 l/s supply / 5110 l/s exhaust \u2014 largest catalogue unit returned"
+        "brand": "MEKAR",
+        "model": "23MK-60-040049",
+        "tag": "FAHU-23",
+        "supply_air_flow_ls": 8218.06,
+        "exhaust_air_flow_ls": 8218.06,
+        "cooling_kw": 489.9
+      }
     }
   ],
   "chiller": {
     "schedule": "SCHEDULE OF AIR COOLED WATER CHILLER",
-    "total_cooling_kw": 201.39,
+    "total_cooling_kw": 489.9,
     "max_chiller_kw": 0.0,
     "chiller_count": 0,
     "selected": {
@@ -338,28 +336,5 @@
       ]
     }
   ],
-  "flags": [
-    {
-      "schedule": "CHILLED WATER FRESH AIR HANDLING UNIT SCHEDULE",
-      "unit_no": "FAHU-03",
-      "ahu": "AHU-03",
-      "space_count": 36,
-      "ventilation_schedule": "M-VENTILATION CALCULATIONS",
-      "required": {
-        "calculated_exhaust_air_ls": 5110.0,
-        "calculated_fa_ls": 5024.0,
-        "governing_airflow_ls": 5110.0
-      },
-      "selected": {
-        "brand": "Carrier",
-        "model": "39HQM 1108",
-        "tag": "FAHU-ADM-1",
-        "supply_air_flow_ls": 3805.0,
-        "exhaust_air_flow_ls": 2330.0,
-        "cooling_kw": 201.39
-      },
-      "status": "catalogue_undersized",
-      "message": "No JADC FAHU meets 5110 l/s supply / 5110 l/s exhaust \u2014 largest catalogue unit returned"
-    }
-  ]
+  "flags": []
 }
