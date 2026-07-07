@@ -10,9 +10,13 @@ When triggered by webhook:
 
 Catalogue routing (KCS):
 - AHU + FCU → catalogues/GEM/
+- FAHU → catalogues/JADC/ (from M-VENTILATION CALCULATIONS: group by M-FAHU NO., sum Col R exhaust + Col S Calculated FA)
 - Chiller + CHW pumps → catalogues/JADC/
 - Smoke + ventilation fans → catalogues/GENERIC/
 - VAV cols C–J → 07_AI_System/vav_size_table.json (keyed by M-UNIT NO.)
+
+FAHU plant cooling: after selecting FAHU from JADC catalogue, add selected unit hshp.total_capacity_kW to total_plant_cooling_kw for chiller sizing.
+Governing FAHU airflow (l/s) = max(sum Calculated Exhaust Air, sum Calculated FA) per M-FAHU NO.
 
 If project_config is incomplete (CHW, smoke fan counts/pressure, EXF E.S.P.), flag pending_user_input — do not guess.
 

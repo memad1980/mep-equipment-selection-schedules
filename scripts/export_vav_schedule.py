@@ -34,8 +34,7 @@ def merge_into_equipment_input(
     out = dict(equipment_input)
     out["vav_schedule_rows"] = rows_from_audit(audit)
     out["vav_source_of_truth"] = audit.get("source_of_truth", "M-UNIT NO.")
-    if audit.get("flags"):
-        out["vav_flags"] = audit["flags"]
+    out["vav_flags"] = audit.get("flags") or []
     return out
 
 

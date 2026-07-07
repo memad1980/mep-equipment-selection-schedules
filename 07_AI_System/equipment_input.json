@@ -15,8 +15,9 @@
       "fahu": "FAHU-03",
       "ahu": "AHU-03",
       "calculated_exhaust_air": 5110,
-      "calculated_ea": 5824,
-      "space_count": 36
+      "calculated_fa": 5024,
+      "space_count": 36,
+      "ventilation_schedule": "M-VENTILATION CALCULATIONS"
     }
   ],
   "smoke_zones": [
@@ -69,10 +70,5 @@
     }
   ],
   "vav_source_of_truth": "M-UNIT NO.",
-  "vav_flags": [
-    {
-      "status": "pending_user_input",
-      "message": "25 VAV instances (family type VAV-6) have empty M-UNIT NO. \u2014 assign tags before schedule apply."
-    }
-  ]
+  "vav_flags": []
 }

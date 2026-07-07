@@ -5,6 +5,7 @@
   "catalogue_overrides": {
     "AHU_vendor_catalogue.json": "GEM",
     "FCU_vendor_catalogue.json": "GEM",
+    "FAHU_vendor_catalogue.json": "JADC",
     "CHILLER_vendor_catalogue.json": "JADC",
     "PUMPS_vendor_catalogue.json": "JADC"
   },

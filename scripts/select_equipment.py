@@ -10,6 +10,7 @@ import math
 from pathlib import Path
 from typing import Any
 
+from fahu_selection import select_fahu
 from vav_selection import fill_vav_schedule
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -315,14 +316,27 @@ def select_ventilation_fans(vent_fans: list[dict], config: dict[str, Any]) -> li
     return results
 
 
+def select_fahu_from_input(
+    equipment_input: dict[str, Any],
+    config: dict[str, Any],
+) -> tuple[list[dict[str, Any]], float]:
+    groups = equipment_input.get("fahu_ventilation") or []
+    if not groups:
+        return [], 0.0
+    try:
+        cat = load_catalogue(config, "FAHU_vendor_catalogue.json")
+    except FileNotFoundError:
+        return [{"status": "error", "message": "FAHU_vendor_catalogue.json not found"}], 0.0
+    return select_fahu(groups, cat.get("units", []))
+
+
 def run_selection(
     equipment_input: dict[str, Any],
     config: dict[str, Any],
 ) -> dict[str, Any]:
     spaces = equipment_input.get("spaces") or []
     ahu, fcu, cooling_from_terminals = select_ahu_fcu(spaces, config)
-
-    fahu_cooling = 0.0  # extend when FAHU catalogue linked to ventilation schedule totals
+    fahu, fahu_cooling = select_fahu_from_input(equipment_input, config)
     total_cooling = cooling_from_terminals + fahu_cooling
 
     chiller = select_chillers(total_cooling, config) if total_cooling > 0 else {}
@@ -332,20 +346,24 @@ def run_selection(
     vav = fill_vav_schedule(equipment_input)
 
     pending = [
-        x for x in [*smoke, *vent, *pumps, *vav]
-        if isinstance(x, dict) and x.get("status") == "pending_user_input"
+        x for x in [*smoke, *vent, *pumps, *vav, *fahu]
+        if isinstance(x, dict) and x.get("status") in ("pending_user_input", "catalogue_undersized", "error")
     ]
 
     return {
         "project": equipment_input.get("project"),
         "summary": {
             "total_plant_cooling_kw": total_cooling,
+            "cooling_from_ahu_fcu_kw": cooling_from_terminals,
+            "cooling_from_fahu_kw": fahu_cooling,
             "chiller_count": chiller.get("chiller_count"),
             "vav_row_count": len(vav),
+            "fahu_row_count": len(fahu),
             "pending_user_input_count": len(pending),
         },
         "ahu": ahu,
         "fcu": fcu,
+        "fahu": fahu,
         "chiller": chiller,
         "chw_pumps": pumps,
         "smoke_fans": smoke,
