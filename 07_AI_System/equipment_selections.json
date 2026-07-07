@@ -4,10 +4,10 @@
     "total_plant_cooling_kw": 489.9,
     "cooling_from_ahu_fcu_kw": 0.0,
     "cooling_from_fahu_kw": 489.9,
-    "chiller_count": 0,
+    "chiller_count": 1,
     "vav_row_count": 8,
     "fahu_row_count": 1,
-    "pending_user_input_count": 0
+    "pending_user_input_count": 1
   },
   "ahu": [],
   "fcu": [],
@@ -36,35 +36,36 @@
   "chiller": {
     "schedule": "SCHEDULE OF AIR COOLED WATER CHILLER",
     "total_cooling_kw": 489.9,
-    "max_chiller_kw": 0.0,
-    "chiller_count": 0,
+    "max_chiller_kw": 1470.0,
+    "chiller_count": 1,
     "selected": {
-      "brand": "Carrier",
-      "model": "30XB 1550"
+      "brand": "York",
+      "model": "YVAA0490KMG50BAVPXX"
     },
-    "flow_ls_per_unit": 38.07,
-    "rows": []
+    "flow_ls_per_unit": 39.05,
+    "rows": [
+      "CH-01"
+    ]
   },
   "chw_pumps": [
     {
       "schedule": "SCHEDULE OF CHILLED WATER PUMPS",
       "role": "primary",
-      "required_flow_ls": 0.0,
+      "required_flow_ls": 39.05,
       "required_head_m": 25.0,
       "selected": {
         "brand": "Grundfos",
-        "model": "HS 100-80-356 E 1-F2-DS-BBQE"
+        "model": "HS 125-100-381 F 1-F2-DS-BBQE"
       }
     },
     {
       "schedule": "SCHEDULE OF CHILLED WATER PUMPS",
       "role": "secondary",
-      "required_flow_ls": 0.0,
+      "required_flow_ls": 39.05,
       "required_head_m": 35.0,
-      "selected": {
-        "brand": "Grundfos",
-        "model": "HS 100-80-356 E 1-F2-DS-BBQE"
-      }
+      "selected": null,
+      "status": "catalogue_undersized",
+      "message": "No JADC pump catalogue row meets required flow and head"
     }
   ],
   "smoke_fans": [
@@ -336,5 +337,15 @@
       ]
     }
   ],
-  "flags": []
+  "flags": [
+    {
+      "schedule": "SCHEDULE OF CHILLED WATER PUMPS",
+      "role": "secondary",
+      "required_flow_ls": 39.05,
+      "required_head_m": 35.0,
+      "selected": null,
+      "status": "catalogue_undersized",
+      "message": "No JADC pump catalogue row meets required flow and head"
+    }
+  ]
 }
