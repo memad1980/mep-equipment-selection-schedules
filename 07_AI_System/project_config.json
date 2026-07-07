@@ -1,0 +1,24 @@
+{
+  "project_id": "KCS-MZA",
+  "catalogue_root": "D:\\Recovered Data\\18-Claude Results\\01-Claude Cowork\\01_MEP AI Automation System\\07_EQUIPMENT_CATALOGUES",
+  "catalogue_set": "GENERIC",
+  "chiller_type": "air_cooled",
+  "chw_system": {
+    "type": "primary_secondary",
+    "pump_head_primary_m": 25,
+    "pump_head_secondary_m": 35
+  },
+  "smoke_fans": {
+    "GF-01": {
+      "smef_count": 2,
+      "smef_static_pa": 500,
+      "smaf_count": 2,
+      "smaf_static_pa": 400
+    }
+  },
+  "ventilation_fans": {
+    "default_esp_pa": 150,
+    "EXF-04": { "esp_pa": 150 }
+  },
+  "webhook_url": ""
+}

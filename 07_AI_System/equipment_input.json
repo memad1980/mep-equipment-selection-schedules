@@ -1,0 +1,47 @@
+{
+  "project": "KCS-MZA-ZZ-M3-HV-MDL-01001",
+  "spaces": [
+    {
+      "number": "GF-069",
+      "name": "KG CLASSROOM",
+      "ahu": "AHU-03",
+      "fcu": "FCU-GF-012",
+      "airflow_ls": 571.3,
+      "cooling_kw": 7.271
+    }
+  ],
+  "fahu_ventilation": [
+    {
+      "fahu": "FAHU-03",
+      "ahu": "AHU-03",
+      "calculated_exhaust_air": 5110,
+      "calculated_ea": 5824,
+      "space_count": 36
+    }
+  ],
+  "smoke_zones": [
+    {
+      "zone": "GF-01",
+      "smoke_extraction_ls": 3793,
+      "makeup_air_ls": 3034,
+      "space_count": 12
+    }
+  ],
+  "ventilation_fans": [
+    {
+      "fan_no": "EXF-04",
+      "extract_air_ls": 80,
+      "space_count": 1
+    }
+  ],
+  "vav_schedule_rows": [
+    { "unit_no": "VAV-04", "qty": 24 },
+    { "unit_no": "VAV-06", "qty": 7 },
+    { "unit_no": "VAV-08", "qty": 3 },
+    { "unit_no": "VAV-10", "qty": 33 },
+    { "unit_no": "VAV-12", "qty": 110 },
+    { "unit_no": "VAV-14", "qty": 102 },
+    { "unit_no": "VAV-16", "qty": 33 },
+    { "unit_no": "VAV-18", "qty": 14 }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schedule_name": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
+  "description": "Master PI-VAV size rows — values for highlighted schedule columns C–J only. UNIT NO. (A) and QTY. (B) are read from Revit and not overwritten.",
+  "columns_write_only": [
+    "FLOW RATE (L/S) - MAX",
+    "FLOW RATE (L/S) - MIN",
+    "INLET DIA. (MM)",
+    "PRESSURE DROP (Pa)",
+    "MAX DBA",
+    "V",
+    "PH",
+    "HZ"
+  ],
+  "columns_do_not_write": ["UNIT NO.", "QTY.", "REMARKS"],
+  "sizes": [
+    {
+      "unit_no": "VAV-04",
+      "flow_max_ls": 118,
+      "flow_min_ls": 30,
+      "inlet_dia_mm": 100,
+      "pressure_drop_pa": 100,
+      "max_dba": 24,
+      "voltage": 230,
+      "phase": 1,
+      "hz": 60,
+      "catalogue_match": { "brand": "TROX", "model": "TVE 100", "nominal_diameter_mm": 100 }
+    },
+    {
+      "unit_no": "VAV-06",
+      "flow_max_ls": 185,
+      "flow_min_ls": 35,
+      "inlet_dia_mm": 125,
+      "pressure_drop_pa": 100,
+      "max_dba": 24,
+      "voltage": 230,
+      "phase": 1,
+      "hz": 60,
+      "catalogue_match": { "brand": "TROX", "model": "TVE 125", "nominal_diameter_mm": 125 }
+    },
+    {
+      "unit_no": "VAV-08",
+      "flow_max_ls": 250,
+      "flow_min_ls": 35,
+      "inlet_dia_mm": 150,
+      "pressure_drop_pa": 100,
+      "max_dba": 24,
+      "voltage": 230,
+      "phase": 1,
+      "hz": 60,
+      "catalogue_match": { "brand": "TROX", "model": "TVE 150", "nominal_diameter_mm": 150 }
+    },
+    {
+      "unit_no": "VAV-10",
+      "flow_max_ls": 472,
+      "flow_min_ls": 50,
+      "inlet_dia_mm": 200,
+      "pressure_drop_pa": 100,
+      "max_dba": 24,
+      "voltage": 230,
+      "phase": 1,
+      "hz": 60,
+      "catalogue_match": { "brand": "TROX", "model": "TVE 200", "nominal_diameter_mm": 200 }
+    },
+    {
+      "unit_no": "VAV-12",
+      "flow_max_ls": 755,
+      "flow_min_ls": 78,
+      "inlet_dia_mm": 250,
+      "pressure_drop_pa": 100,
+      "max_dba": 24,
+      "voltage": 230,
+      "phase": 1,
+      "hz": 60,
+      "catalogue_match": { "brand": "TROX", "model": "TVE 250", "nominal_diameter_mm": 250 }
+    },
+    {
+      "unit_no": "VAV-14",
+      "flow_max_ls": 1090,
+      "flow_min_ls": 113,
+      "inlet_dia_mm": 300,
+      "pressure_drop_pa": 100,
+      "max_dba": 24,
+      "voltage": 230,
+      "phase": 1,
+      "hz": 60,
+      "catalogue_match": { "brand": "TROX", "model": "TVE 300", "nominal_diameter_mm": 300 }
+    },
+    {
+      "unit_no": "VAV-16",
+      "flow_max_ls": 1463,
+      "flow_min_ls": 158,
+      "inlet_dia_mm": 350,
+      "pressure_drop_pa": 100,
+      "max_dba": 24,
+      "voltage": 230,
+      "phase": 1,
+      "hz": 60,
+      "catalogue_match": { "brand": "TROX", "model": "TVE 350", "nominal_diameter_mm": 350 }
+    },
+    {
+      "unit_no": "VAV-18",
+      "flow_max_ls": 1930,
+      "flow_min_ls": 208,
+      "inlet_dia_mm": 400,
+      "pressure_drop_pa": 100,
+      "max_dba": 24,
+      "voltage": 230,
+      "phase": 1,
+      "hz": 60,
+      "catalogue_match": { "brand": "TROX", "model": "TVE 400", "nominal_diameter_mm": 400 }
+    }
+  ]
+}
