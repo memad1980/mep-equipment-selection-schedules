@@ -31,7 +31,10 @@ def save_json(path: Path, data: dict[str, Any]) -> None:
 
 def catalogue_path(config: dict[str, Any], filename: str) -> Path:
     root = Path(config["catalogue_root"])
-    subset = config.get("catalogue_set", "GENERIC")
+    if not root.is_absolute():
+        root = ROOT / root
+    overrides = config.get("catalogue_overrides") or {}
+    subset = overrides.get(filename) or config.get("catalogue_set", "GENERIC")
     return root / subset / filename
 
 

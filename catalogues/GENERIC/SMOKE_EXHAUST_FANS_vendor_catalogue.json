@@ -1,0 +1,423 @@
+{
+  "equipment_type": "SMOKE_EXHAUST_FANS",
+  "source_project": "GENERIC",
+  "description": "Generic published vendor product-range data (not a specific project selection) for SMOKE EXHAUST FANS.",
+  "source_folder": "Generic Vendor Catalogues/SMOKE_EXHAUST_FANS",
+  "generated_date": "2026-07-07",
+  "unit_count": 15,
+  "data_integrity_notes": [
+    "Full published vendor model ranges, not project-specific selections — re-verify against vendor selection software before issuing.",
+    "Systemair Green Ventilation PDF duplicated from CAR_PARK folder; covers AXC smoke strategy not standalone AXC catalogue.",
+    "Woods HT-JM spec is consultant data sheet (2 pages) — full performance requires selection software.",
+    "SMOKE_EXHAUST_FANS/Systemair_Green-Ventilation-AXC-Smoke-Extract.pdf: 34 pages, 53458 chars extracted via pdfplumber.",
+    "SMOKE_EXHAUST_FANS/Woods_HT-JM-Aerofoil.pdf: 2 pages, 7295 chars extracted via pdfplumber.",
+    "SMOKE_EXHAUST_FANS/Systemair_BKF_Data_Sheet_Eng.pdf: 6 pages, 5119 chars extracted via pdfplumber. Genuine vendor datasheet, EN 12101-3 F400 certified by BSI UK, full model table (10 sizes 315-630mm).",
+    "SMOKE_EXHAUST_FANS/Systemair_DVV-F_Data_Sheet_Eng.pdf: 6 pages, 13610 chars extracted via pdfplumber. Genuine vendor datasheet from Systemair fan catalogue (pp.244-249), F400/F600 dual-rated, full model table (sizes 400-1000mm, ~40 variants).",
+    "SMOKE_EXHAUST_FANS/Blauberg_BOX-S_Tower-SV-K2_Smoke_Extraction_Catalogue.pdf: 24 pages, 43949 chars extracted via pdfplumber. Genuine 2024 Blauberg Fire Safety catalogue, F200-F600 rated, covers BOX-S duct fans (sizes 25-71) and Tower-SV-K2 roof fans (sizes 315-1120).",
+    "SMOKE_EXHAUST_FANS/Nuaire_SmokeFans-SVT_CarPark_Impulse.pdf: 6 pages, 16691 chars extracted via pdfplumber. Genuine Nuaire (UK) AXUS car park impulse/jet fan catalogue, EN 12101-3 300°C/2h, covers SVT2 axial and SVTC centrifugal impulse fans.",
+    "Only representative model sizes captured per product line below (smallest and largest of each range) — full model tables are in the source PDFs; consult vendor selection software for intermediate sizes."
+  ],
+  "units": [
+    {
+      "brand": "Woods",
+      "model": "HT31JM/16/2/5/40",
+      "product_line": "HT JM aerofoil smoke extract",
+      "source_file": "SMOKE_EXHAUST_FANS/Woods_HT-JM-Aerofoil.pdf",
+      "capacity_or_duty": {
+        "value": 315,
+        "unit": "mm",
+        "description": "Fan diameter 315 mm; F200-F400 tested per EN12101-3"
+      },
+      "physical_data": {
+        "dimensions_mm": {},
+        "weight_kg": null
+      },
+      "electrical_data": {
+        "power_supply": "3-phase (HT motors)",
+        "motor_power_kW": null
+      },
+      "performance_range": {
+        "volume_max_m3_h": 234000,
+        "static_pressure_max_Pa": 2000,
+        "fire_classes": ["F200", "F250", "F300", "F400"],
+        "HT_emergency_C": 400
+      },
+      "notes": "Consultant spec sheet -- range 315-1600 mm diameter."
+    },
+    {
+      "brand": "Woods",
+      "model": "HT63JM/31/2/3/28",
+      "product_line": "HT JM aerofoil smoke extract",
+      "source_file": "SMOKE_EXHAUST_FANS/Woods_HT-JM-Aerofoil.pdf",
+      "capacity_or_duty": {
+        "value": 630,
+        "unit": "mm",
+        "description": "Mid-range HT JM example from published model list"
+      },
+      "physical_data": {
+        "dimensions_mm": {},
+        "weight_kg": null
+      },
+      "electrical_data": {
+        "power_supply": "3-phase",
+        "motor_power_kW": 8.63
+      },
+      "performance_range": {
+        "motor_example_kW": 0.9,
+        "insulation_class": "H"
+      },
+      "notes": "Example model from spec sheet model table."
+    },
+    {
+      "brand": "Woods",
+      "model": "HT63JM (1600mm class)",
+      "product_line": "HT JM aerofoil smoke extract",
+      "source_file": "SMOKE_EXHAUST_FANS/Woods_HT-JM-Aerofoil.pdf",
+      "capacity_or_duty": {
+        "value": 1600,
+        "unit": "mm",
+        "description": "Maximum published diameter"
+      },
+      "physical_data": {
+        "dimensions_mm": {},
+        "weight_kg": null
+      },
+      "electrical_data": {
+        "power_supply": "3-phase HT only",
+        "motor_power_kW": null
+      },
+      "performance_range": {
+        "volume_max_m3_h": 234000,
+        "static_pressure_max_Pa": 2000
+      },
+      "notes": "Upper diameter limit from feature summary."
+    },
+    {
+      "brand": "Systemair",
+      "model": "AXC(B) 630",
+      "product_line": "AXC smoke extract axial fans",
+      "source_file": "SMOKE_EXHAUST_FANS/Systemair_Green-Ventilation-AXC-Smoke-Extract.pdf",
+      "capacity_or_duty": {
+        "value": 630,
+        "unit": "mm",
+        "description": "AXC(B) F300/120min smoke extract axial fan family"
+      },
+      "physical_data": {
+        "dimensions_mm": {},
+        "weight_kg": null
+      },
+      "electrical_data": {
+        "power_supply": "3-phase IE3",
+        "motor_power_kW": null
+      },
+      "performance_range": {
+        "impeller_range_mm": "315-1600",
+        "smoke_class": "F300/120min",
+        "continuous_temp_C": 55,
+        "emergency_temp_C": 300
+      },
+      "notes": "Green Ventilation brochure -- AXC main extract fans for car park/smoke systems."
+    },
+    {
+      "brand": "Systemair",
+      "model": "AXC(F) 1250",
+      "product_line": "AXC smoke extract axial fans",
+      "source_file": "SMOKE_EXHAUST_FANS/Systemair_Green-Ventilation-AXC-Smoke-Extract.pdf",
+      "capacity_or_duty": {
+        "value": 1250,
+        "unit": "mm",
+        "description": "AXC(F) F400/120min class"
+      },
+      "physical_data": {
+        "dimensions_mm": {},
+        "weight_kg": null
+      },
+      "electrical_data": {
+        "power_supply": "3-phase",
+        "motor_power_kW": null
+      },
+      "performance_range": {
+        "smoke_class": "F400/120min",
+        "impeller_range_mm": "315-1600"
+      },
+      "notes": "Representative large size within AXC smoke extract range."
+    },
+    {
+      "brand": "Systemair",
+      "model": "BKF 315D4-XL",
+      "product_line": "BKF smoke extract duct fan",
+      "source_file": "SMOKE_EXHAUST_FANS/Systemair_BKF_Data_Sheet_Eng.pdf",
+      "capacity_or_duty": {
+        "value": 315,
+        "unit": "mm",
+        "description": "Smallest size in BKF range, item no. 95687"
+      },
+      "physical_data": {
+        "dimensions_mm": {"B": 630, "H": 400, "L": 710},
+        "weight_kg": 50
+      },
+      "electrical_data": {
+        "power_supply": "3~400V/50Hz",
+        "motor_power_kW": 0.24,
+        "current_A": 0.6
+      },
+      "performance_range": {
+        "max_airflow_m3_h": 2630,
+        "impeller_speed_rpm": 1453,
+        "fire_class": "F400/120min",
+        "continuous_temp_C": 120,
+        "insulation_class": "F",
+        "IP_rating": "IP55",
+        "sound_SPL_dBA": 57.8
+      },
+      "notes": "Certified EN 12101-3 by BSI UK. Full range 315-630mm, 10 sizes, 0.24-5.85kW -- see source PDF technical data table."
+    },
+    {
+      "brand": "Systemair",
+      "model": "BKF 630D4-XL",
+      "product_line": "BKF smoke extract duct fan",
+      "source_file": "SMOKE_EXHAUST_FANS/Systemair_BKF_Data_Sheet_Eng.pdf",
+      "capacity_or_duty": {
+        "value": 630,
+        "unit": "mm",
+        "description": "Largest size in BKF range, item no. 95725"
+      },
+      "physical_data": {
+        "dimensions_mm": {"B": 1120, "H": 700, "L": 1120},
+        "weight_kg": 161
+      },
+      "electrical_data": {
+        "power_supply": "3~400V/50Hz",
+        "motor_power_kW": 5.85,
+        "current_A": 10.2
+      },
+      "performance_range": {
+        "max_airflow_m3_h": 20200,
+        "impeller_speed_rpm": 1460,
+        "fire_class": "F400/120min",
+        "continuous_temp_C": 120,
+        "insulation_class": "F",
+        "IP_rating": "IP55",
+        "sound_SPL_dBA": 70.1
+      },
+      "notes": "Certified EN 12101-3 by BSI UK. Dual purpose (normal ventilation + smoke/heat extract)."
+    },
+    {
+      "brand": "Systemair",
+      "model": "DVV/F 400D4-6",
+      "product_line": "DVV/F smoke extract roof fan",
+      "source_file": "SMOKE_EXHAUST_FANS/Systemair_DVV-F_Data_Sheet_Eng.pdf",
+      "capacity_or_duty": {
+        "value": 400,
+        "unit": "mm",
+        "description": "Smallest DVV/F size, dual speed 4/6 pole, Art no F400 3505 / F600 3504"
+      },
+      "physical_data": {
+        "dimensions_mm": {},
+        "weight_kg": 49
+      },
+      "electrical_data": {
+        "power_supply": "3~400V/50Hz",
+        "motor_power_kW": "0.55/0.18",
+        "current_A": "1.7/0.8"
+      },
+      "performance_range": {
+        "max_airflow_m3_s": "1.17/0.78",
+        "rpm": "1420/940",
+        "fire_class": "F400/F600 dual-rated, 120min",
+        "continuous_temp_C": 55,
+        "emergency_temp_C": "400/600",
+        "IP_rating": "IP54",
+        "sound_dBA_4m": "62/53"
+      },
+      "notes": "Certified EN 12101-3 (TU Munich, TUV Sud). Vertical exhaust roof fan, coastal-application capable (seawater resistant aluminium casing)."
+    },
+    {
+      "brand": "Systemair",
+      "model": "DVV/F 1000D4-M",
+      "product_line": "DVV/F smoke extract roof fan",
+      "source_file": "SMOKE_EXHAUST_FANS/Systemair_DVV-F_Data_Sheet_Eng.pdf",
+      "capacity_or_duty": {
+        "value": 1000,
+        "unit": "mm",
+        "description": "Large DVV/F size, IE2 motor, Art no F400 95205 / F600 95206"
+      },
+      "physical_data": {
+        "dimensions_mm": {"A": 1160, "B": 1040, "C": 1154, "d": 710},
+        "weight_kg": 539
+      },
+      "electrical_data": {
+        "power_supply": "3~400V/50Hz",
+        "motor_power_kW": 22.0,
+        "current_A": 42
+      },
+      "performance_range": {
+        "max_airflow_m3_s": 14.2,
+        "rpm": 1470,
+        "fire_class": "F400/F600 dual-rated, 120min",
+        "continuous_temp_C": 55,
+        "emergency_temp_C": "400/600",
+        "IP_rating": "IP55",
+        "sound_dBA_4m": 89
+      },
+      "notes": "Largest published DVV/F 1000 series variant (M = medium-pressure casing option)."
+    },
+    {
+      "brand": "Blauberg",
+      "model": "BOX-S 25-2E/0.37-50x30",
+      "product_line": "BOX-S duct smoke extraction fan",
+      "source_file": "SMOKE_EXHAUST_FANS/Blauberg_BOX-S_Tower-SV-K2_Smoke_Extraction_Catalogue.pdf",
+      "capacity_or_duty": {
+        "value": 25,
+        "unit": "cm impeller size",
+        "description": "Smallest BOX-S size, spigot 500x300mm"
+      },
+      "physical_data": {
+        "dimensions_mm": {"A": 500, "B": 300},
+        "weight_kg": 40
+      },
+      "electrical_data": {
+        "power_supply": "1~230V or 3~400V, 50Hz",
+        "motor_power_kW": 0.37
+      },
+      "performance_range": {
+        "rpm": 2880,
+        "fire_class": "F400/120min",
+        "continuous_temp_C": 100,
+        "IP_rating": "IP54"
+      },
+      "notes": "Blauberg 2024 Fire Safety catalogue. Overall BOX-S range airflow up to 28,500 m3/h across sizes 25-71cm."
+    },
+    {
+      "brand": "Blauberg",
+      "model": "BOX-S 71-4D/7.5-120x90",
+      "product_line": "BOX-S duct smoke extraction fan",
+      "source_file": "SMOKE_EXHAUST_FANS/Blauberg_BOX-S_Tower-SV-K2_Smoke_Extraction_Catalogue.pdf",
+      "capacity_or_duty": {
+        "value": 71,
+        "unit": "cm impeller size",
+        "description": "Largest BOX-S size, spigot 1200x900mm"
+      },
+      "physical_data": {
+        "dimensions_mm": {"A": 1200, "B": 900},
+        "weight_kg": 178
+      },
+      "electrical_data": {
+        "power_supply": "3~400V, 50Hz",
+        "motor_power_kW": 7.5
+      },
+      "performance_range": {
+        "rpm": 1455,
+        "fire_class": "F400/120min",
+        "continuous_temp_C": 100,
+        "IP_rating": "IP54"
+      },
+      "notes": "Blauberg 2024 Fire Safety catalogue."
+    },
+    {
+      "brand": "Blauberg",
+      "model": "Tower-SV-K2 315-2D/1.1-K",
+      "product_line": "Tower-SV-K2 roof-mounted centrifugal smoke extraction fan",
+      "source_file": "SMOKE_EXHAUST_FANS/Blauberg_BOX-S_Tower-SV-K2_Smoke_Extraction_Catalogue.pdf",
+      "capacity_or_duty": {
+        "value": 315,
+        "unit": "mm impeller",
+        "description": "Smallest Tower-SV-K2 size, octagonal roof-mounted casing"
+      },
+      "physical_data": {
+        "dimensions_mm": {"H": 779, "A": 680, "B": 480, "C": 820},
+        "weight_kg": null
+      },
+      "electrical_data": {
+        "power_supply": "3~400V, 50Hz",
+        "motor_power_kW": 1.1
+      },
+      "performance_range": {
+        "rpm": 2880,
+        "fire_class_options": ["200/2", "300/2", "400/2", "600/2"],
+        "max_airflow_m3_h_range_top": 86500
+      },
+      "notes": "Blauberg 2024 Fire Safety catalogue. Vertical air discharge, mountable on SM-AF curb. Overall range airflow up to 86,500 m3/h across sizes 315-1120mm, fire classes 200/2 to 600/2."
+    },
+    {
+      "brand": "Blauberg",
+      "model": "Tower-SV-K2 1120-6D/30-K",
+      "product_line": "Tower-SV-K2 roof-mounted centrifugal smoke extraction fan",
+      "source_file": "SMOKE_EXHAUST_FANS/Blauberg_BOX-S_Tower-SV-K2_Smoke_Extraction_Catalogue.pdf",
+      "capacity_or_duty": {
+        "value": 1120,
+        "unit": "mm impeller",
+        "description": "Largest Tower-SV-K2 size"
+      },
+      "physical_data": {
+        "dimensions_mm": {"H": 1956, "A": 1640, "B": 1340},
+        "weight_kg": null
+      },
+      "electrical_data": {
+        "power_supply": "3~400V, 50Hz",
+        "motor_power_kW": 30
+      },
+      "performance_range": {
+        "rpm": 980,
+        "fire_class_options": ["200/2", "300/2", "400/2", "600/2"]
+      },
+      "notes": "Blauberg 2024 Fire Safety catalogue."
+    },
+    {
+      "brand": "Nuaire",
+      "model": "AXUS SVT2-2 (Impulse Axial)",
+      "product_line": "AXUS car park impulse/smoke fans",
+      "source_file": "SMOKE_EXHAUST_FANS/Nuaire_SmokeFans-SVT_CarPark_Impulse.pdf",
+      "capacity_or_duty": {
+        "value": null,
+        "unit": null,
+        "description": "Axial impulse (jet) fan for car park day-to-day ventilation + smoke mode"
+      },
+      "physical_data": {
+        "dimensions_mm": {"A": 2300, "B": 403, "C": 700},
+        "weight_kg": null
+      },
+      "electrical_data": {
+        "power_supply": "400/3/50",
+        "motor_power_kW_half_full": "0.23/1.1"
+      },
+      "performance_range": {
+        "airflow_m3_s_half_full": "0.9/1.8",
+        "thrust_N_half_full": "12/50",
+        "rpm_half_full": "1370/2775",
+        "fire_class": "EN12101-3 300C for 2 hours",
+        "IP_rating": "IP55",
+        "sound_dBA_1m_half_full": "52/67"
+      },
+      "notes": "UK manufacturer. Fully reversible option available (same duty both directions) -- relevant to smoke makeup/supply function in car park impulse systems; see also SMOKE_MAKEUP_FANS catalogue for dedicated pressurisation fans."
+    },
+    {
+      "brand": "Nuaire",
+      "model": "AXUS SVTC-16-T8 (Impulse Centrifugal)",
+      "product_line": "AXUS car park impulse/smoke fans",
+      "source_file": "SMOKE_EXHAUST_FANS/Nuaire_SmokeFans-SVT_CarPark_Impulse.pdf",
+      "capacity_or_duty": {
+        "value": null,
+        "unit": null,
+        "description": "Centrifugal impulse fan, 8-pole two-speed, largest published variant"
+      },
+      "physical_data": {
+        "dimensions_mm": {"A": 1902, "B": 279, "C": 1150},
+        "weight_kg": null
+      },
+      "electrical_data": {
+        "power_supply": "400/3/50",
+        "motor_power_kW_low_high": "0.37/2.2"
+      },
+      "performance_range": {
+        "airflow_m3_s_low_high": "1.38/2.69",
+        "thrust_N_low_high": "19/75",
+        "rpm_low_high": "715/1430",
+        "fire_class": "EN12101-3 300C for 2 hours",
+        "IP_rating": "IP55",
+        "sound_dBA_1m_low_high": "71/85"
+      },
+      "notes": "UK manufacturer. Low-depth (227mm) centrifugal alternative to axial SVT range."
+    }
+  ]
+}

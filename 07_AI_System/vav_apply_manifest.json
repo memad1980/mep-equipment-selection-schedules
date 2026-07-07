@@ -1,0 +1,440 @@
+{
+  "apply_mode": "by_M-UNIT_NO",
+  "schedule_name": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
+  "family_filter": "IMP_HV_VAV_Terminals-Single_Duct",
+  "rows": [
+    {
+      "unit_no": "VAV-04",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
+      "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
+      "qty_reference": 7,
+      "param_updates": [
+        {
+          "field": "FLOW RATE (L/S) - MAX",
+          "idParameter": 1068472,
+          "value": 118
+        },
+        {
+          "field": "FLOW RATE (L/S) - MIN",
+          "idParameter": 1068473,
+          "value": 30
+        },
+        {
+          "field": "INLET DIA. (MM)",
+          "idParameter": 1068523,
+          "value": 100
+        },
+        {
+          "field": "PRESSURE DROP (Pa)",
+          "idParameter": 1068420,
+          "value": 100
+        },
+        {
+          "field": "MAX DBA",
+          "idParameter": 1068467,
+          "value": 24
+        },
+        {
+          "field": "V",
+          "idParameter": 1068429,
+          "value": 230
+        },
+        {
+          "field": "PH",
+          "idParameter": 1068430,
+          "value": 1
+        },
+        {
+          "field": "HZ",
+          "idParameter": 1068431,
+          "value": 60
+        }
+      ],
+      "do_not_write": [
+        "UNIT NO.",
+        "QTY.",
+        "REMARKS"
+      ]
+    },
+    {
+      "unit_no": "VAV-05",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
+      "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
+      "qty_reference": 2,
+      "param_updates": [
+        {
+          "field": "FLOW RATE (L/S) - MAX",
+          "idParameter": 1068472,
+          "value": 165
+        },
+        {
+          "field": "FLOW RATE (L/S) - MIN",
+          "idParameter": 1068473,
+          "value": 23
+        },
+        {
+          "field": "INLET DIA. (MM)",
+          "idParameter": 1068523,
+          "value": 125
+        },
+        {
+          "field": "PRESSURE DROP (Pa)",
+          "idParameter": 1068420,
+          "value": 100
+        },
+        {
+          "field": "MAX DBA",
+          "idParameter": 1068467,
+          "value": 24
+        },
+        {
+          "field": "V",
+          "idParameter": 1068429,
+          "value": 230
+        },
+        {
+          "field": "PH",
+          "idParameter": 1068430,
+          "value": 1
+        },
+        {
+          "field": "HZ",
+          "idParameter": 1068431,
+          "value": 60
+        }
+      ],
+      "do_not_write": [
+        "UNIT NO.",
+        "QTY.",
+        "REMARKS"
+      ]
+    },
+    {
+      "unit_no": "VAV-06",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
+      "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
+      "qty_reference": 58,
+      "param_updates": [
+        {
+          "field": "FLOW RATE (L/S) - MAX",
+          "idParameter": 1068472,
+          "value": 185
+        },
+        {
+          "field": "FLOW RATE (L/S) - MIN",
+          "idParameter": 1068473,
+          "value": 35
+        },
+        {
+          "field": "INLET DIA. (MM)",
+          "idParameter": 1068523,
+          "value": 125
+        },
+        {
+          "field": "PRESSURE DROP (Pa)",
+          "idParameter": 1068420,
+          "value": 100
+        },
+        {
+          "field": "MAX DBA",
+          "idParameter": 1068467,
+          "value": 24
+        },
+        {
+          "field": "V",
+          "idParameter": 1068429,
+          "value": 230
+        },
+        {
+          "field": "PH",
+          "idParameter": 1068430,
+          "value": 1
+        },
+        {
+          "field": "HZ",
+          "idParameter": 1068431,
+          "value": 60
+        }
+      ],
+      "do_not_write": [
+        "UNIT NO.",
+        "QTY.",
+        "REMARKS"
+      ]
+    },
+    {
+      "unit_no": "VAV-08",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
+      "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
+      "qty_reference": 110,
+      "param_updates": [
+        {
+          "field": "FLOW RATE (L/S) - MAX",
+          "idParameter": 1068472,
+          "value": 250
+        },
+        {
+          "field": "FLOW RATE (L/S) - MIN",
+          "idParameter": 1068473,
+          "value": 35
+        },
+        {
+          "field": "INLET DIA. (MM)",
+          "idParameter": 1068523,
+          "value": 150
+        },
+        {
+          "field": "PRESSURE DROP (Pa)",
+          "idParameter": 1068420,
+          "value": 100
+        },
+        {
+          "field": "MAX DBA",
+          "idParameter": 1068467,
+          "value": 24
+        },
+        {
+          "field": "V",
+          "idParameter": 1068429,
+          "value": 230
+        },
+        {
+          "field": "PH",
+          "idParameter": 1068430,
+          "value": 1
+        },
+        {
+          "field": "HZ",
+          "idParameter": 1068431,
+          "value": 60
+        }
+      ],
+      "do_not_write": [
+        "UNIT NO.",
+        "QTY.",
+        "REMARKS"
+      ]
+    },
+    {
+      "unit_no": "VAV-10",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
+      "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
+      "qty_reference": 102,
+      "param_updates": [
+        {
+          "field": "FLOW RATE (L/S) - MAX",
+          "idParameter": 1068472,
+          "value": 472
+        },
+        {
+          "field": "FLOW RATE (L/S) - MIN",
+          "idParameter": 1068473,
+          "value": 50
+        },
+        {
+          "field": "INLET DIA. (MM)",
+          "idParameter": 1068523,
+          "value": 200
+        },
+        {
+          "field": "PRESSURE DROP (Pa)",
+          "idParameter": 1068420,
+          "value": 100
+        },
+        {
+          "field": "MAX DBA",
+          "idParameter": 1068467,
+          "value": 24
+        },
+        {
+          "field": "V",
+          "idParameter": 1068429,
+          "value": 230
+        },
+        {
+          "field": "PH",
+          "idParameter": 1068430,
+          "value": 1
+        },
+        {
+          "field": "HZ",
+          "idParameter": 1068431,
+          "value": 60
+        }
+      ],
+      "do_not_write": [
+        "UNIT NO.",
+        "QTY.",
+        "REMARKS"
+      ]
+    },
+    {
+      "unit_no": "VAV-12",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
+      "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
+      "qty_reference": 33,
+      "param_updates": [
+        {
+          "field": "FLOW RATE (L/S) - MAX",
+          "idParameter": 1068472,
+          "value": 755
+        },
+        {
+          "field": "FLOW RATE (L/S) - MIN",
+          "idParameter": 1068473,
+          "value": 78
+        },
+        {
+          "field": "INLET DIA. (MM)",
+          "idParameter": 1068523,
+          "value": 250
+        },
+        {
+          "field": "PRESSURE DROP (Pa)",
+          "idParameter": 1068420,
+          "value": 100
+        },
+        {
+          "field": "MAX DBA",
+          "idParameter": 1068467,
+          "value": 24
+        },
+        {
+          "field": "V",
+          "idParameter": 1068429,
+          "value": 230
+        },
+        {
+          "field": "PH",
+          "idParameter": 1068430,
+          "value": 1
+        },
+        {
+          "field": "HZ",
+          "idParameter": 1068431,
+          "value": 60
+        }
+      ],
+      "do_not_write": [
+        "UNIT NO.",
+        "QTY.",
+        "REMARKS"
+      ]
+    },
+    {
+      "unit_no": "VAV-14",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
+      "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
+      "qty_reference": 14,
+      "param_updates": [
+        {
+          "field": "FLOW RATE (L/S) - MAX",
+          "idParameter": 1068472,
+          "value": 1090
+        },
+        {
+          "field": "FLOW RATE (L/S) - MIN",
+          "idParameter": 1068473,
+          "value": 113
+        },
+        {
+          "field": "INLET DIA. (MM)",
+          "idParameter": 1068523,
+          "value": 300
+        },
+        {
+          "field": "PRESSURE DROP (Pa)",
+          "idParameter": 1068420,
+          "value": 100
+        },
+        {
+          "field": "MAX DBA",
+          "idParameter": 1068467,
+          "value": 24
+        },
+        {
+          "field": "V",
+          "idParameter": 1068429,
+          "value": 230
+        },
+        {
+          "field": "PH",
+          "idParameter": 1068430,
+          "value": 1
+        },
+        {
+          "field": "HZ",
+          "idParameter": 1068431,
+          "value": 60
+        }
+      ],
+      "do_not_write": [
+        "UNIT NO.",
+        "QTY.",
+        "REMARKS"
+      ]
+    },
+    {
+      "unit_no": "VAV-16",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
+      "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
+      "qty_reference": 1,
+      "param_updates": [
+        {
+          "field": "FLOW RATE (L/S) - MAX",
+          "idParameter": 1068472,
+          "value": 1463
+        },
+        {
+          "field": "FLOW RATE (L/S) - MIN",
+          "idParameter": 1068473,
+          "value": 158
+        },
+        {
+          "field": "INLET DIA. (MM)",
+          "idParameter": 1068523,
+          "value": 350
+        },
+        {
+          "field": "PRESSURE DROP (Pa)",
+          "idParameter": 1068420,
+          "value": 100
+        },
+        {
+          "field": "MAX DBA",
+          "idParameter": 1068467,
+          "value": 24
+        },
+        {
+          "field": "V",
+          "idParameter": 1068429,
+          "value": 230
+        },
+        {
+          "field": "PH",
+          "idParameter": 1068430,
+          "value": 1
+        },
+        {
+          "field": "HZ",
+          "idParameter": 1068431,
+          "value": 60
+        }
+      ],
+      "do_not_write": [
+        "UNIT NO.",
+        "QTY.",
+        "REMARKS"
+      ]
+    }
+  ],
+  "instructions": "For each row: find all Mechanical Equipment instances where M-UNIT NO. equals unit_no; set every param_updates value on each instance."
+}

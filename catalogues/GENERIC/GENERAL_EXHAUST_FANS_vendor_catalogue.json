@@ -1,0 +1,90 @@
+{
+  "equipment_type": "GENERAL_EXHAUST_FANS",
+  "source_project": "GENERIC",
+  "description": "Generic published vendor product-range data (not a specific project selection) for GENERAL EXHAUST FANS.",
+  "source_folder": "Generic Vendor Catalogues/GENERAL_EXHAUST_FANS",
+  "generated_date": "2026-07-06",
+  "unit_count": 3,
+  "data_integrity_notes": [
+    "Full published vendor model ranges, not project-specific selections — re-verify against vendor selection software before issuing.",
+    "Woods plate fan O&M gives sizes/types; performance curves require fan selector — not tabulated per model in PDF.",
+    "GENERAL_EXHAUST_FANS/Woods_Accessories-Plate-Fans.pdf: 13 pages, 31639 chars extracted via pdfplumber.",
+    "GENERAL_EXHAUST_FANS/Woods_Plate-Fans.pdf: 9 pages, 19827 chars extracted via pdfplumber."
+  ],
+  "units": [
+    {
+      "brand": "Woods",
+      "model": "PFA 250",
+      "product_line": "Plate fan (AC)",
+      "source_file": "GENERAL_EXHAUST_FANS/Woods_Plate-Fans.pdf",
+      "capacity_or_duty": {
+        "value": 250,
+        "unit": "mm",
+        "description": "Plate fan AC type PFA; size 250 mm"
+      },
+      "physical_data": {
+        "dimensions_mm": {},
+        "weight_kg": null
+      },
+      "electrical_data": {
+        "power_supply": "1-phase or 3-phase AC (size dependent)",
+        "motor_power_kW": null
+      },
+      "performance_range": {
+        "type": "PFA (AC external rotor)",
+        "size_range_mm": "250-710"
+      },
+      "notes": "O&M covers PFA… AC and PFE… EC families; dimensions vary by size."
+    },
+    {
+      "brand": "Woods",
+      "model": "PFE 630",
+      "product_line": "Plate fan (EC)",
+      "source_file": "GENERAL_EXHAUST_FANS/Woods_Plate-Fans.pdf",
+      "capacity_or_duty": {
+        "value": 630,
+        "unit": "mm",
+        "description": "Plate fan EC type PFE; largest common plate size in O&M"
+      },
+      "physical_data": {
+        "dimensions_mm": {},
+        "weight_kg": null
+      },
+      "electrical_data": {
+        "power_supply": "EC 1-phase or 3-phase",
+        "motor_power_kW": null
+      },
+      "performance_range": {
+        "type": "PFE (EC)",
+        "size_range_mm": "300-710"
+      },
+      "notes": ""
+    },
+    {
+      "brand": "Woods",
+      "model": "BG063003",
+      "product_line": "Plate fan accessories / plate range",
+      "source_file": "GENERAL_EXHAUST_FANS/Woods_Accessories-Plate-Fans.pdf",
+      "capacity_or_duty": {
+        "value": 630,
+        "unit": "mm",
+        "description": "Plate fan 560/630 with guard BG063003 — weight 1.8 kg (guard/plate item)"
+      },
+      "physical_data": {
+        "dimensions_mm": {
+          "D": 630,
+          "LK": 674
+        },
+        "weight_kg": 1.8
+      },
+      "electrical_data": {
+        "power_supply": "",
+        "motor_power_kW": null
+      },
+      "performance_range": {
+        "catalogue_section": "Plate Fans pp.15"
+      },
+      "notes": "Accessories brochure lists plate fan sizes 190–710 mm."
+    }
+  ]
+}

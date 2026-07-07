@@ -1,0 +1,69 @@
+{
+  "equipment_type": "SMOKE_MAKEUP_FANS",
+  "source_project": "GENERIC",
+  "description": "Generic published vendor product-range data (not a specific project selection) for SMOKE MAKEUP / PRESSURISATION FANS. 'Smoke makeup air fan' is not a distinctly-marketed standalone product category the way smoke extraction is — its genuine engineering equivalent is the air-pressurisation fan used in smoke control systems to supply outdoor air and create positive pressure differentials in stairway enclosures, airlock vestibules and lift shafts, preventing smoke ingress and keeping evacuation routes clear.",
+  "source_folder": "Generic Vendor Catalogues/SMOKE_MAKEUP_FANS",
+  "generated_date": "2026-07-07",
+  "unit_count": 2,
+  "data_integrity_notes": [
+    "Full published vendor model range, not a project-specific selection — re-verify against vendor selection software before issuing.",
+    "SMOKE_MAKEUP_FANS/Blauberg_Axis-P_Axis-FP_Pressurisation_Smoke_Catalogue.pdf: 98 pages, 172595 chars extracted via pdfplumber. Genuine 2020 Blauberg 60Hz catalogue combining Axis-P (pressurisation/makeup-air fans, pp.4-17) and Axis-FP (axial smoke extraction fans, pp.18+ — already the extraction counterpart, not duplicated here).",
+    "Axis-P use, quoted directly from source (p.199): 'used as part of a smoke extraction system for air pressurization to create a positive air pressure differential in stairway enclosures, airlock vestibules and lift shafts... supply of outdoor air to the stairway areas.'",
+    "Only representative model sizes captured below (smallest and largest of the published range) — full model table spans sizes 400-1250mm with 6 pole/motor-power combinations per size; consult vendor selection software for intermediate sizes.",
+    "This is a 60Hz catalogue (Blauberg international/export line); confirm 50Hz UAE-market equivalent availability with Blauberg before specifying."
+  ],
+  "units": [
+    {
+      "brand": "Blauberg",
+      "model": "Axis-P 400-4D/0.12-4/25/AL",
+      "product_line": "Axis-P axial pressurisation (smoke makeup air) fan",
+      "source_file": "SMOKE_MAKEUP_FANS/Blauberg_Axis-P_Axis-FP_Pressurisation_Smoke_Catalogue.pdf",
+      "capacity_or_duty": {
+        "value": 400,
+        "unit": "mm impeller",
+        "description": "Smallest published Axis-P size, 4-pole"
+      },
+      "physical_data": {
+        "dimensions_mm": {},
+        "weight_kg": null
+      },
+      "electrical_data": {
+        "power_supply": "3~400V",
+        "motor_power_kW": 0.12
+      },
+      "performance_range": {
+        "rpm": 1720,
+        "blade_angle_deg": 25,
+        "static_pressure_Pa": 350,
+        "application": "Stairway/lift shaft/airlock pressurisation — supply of outdoor makeup air to prevent smoke ingress"
+      },
+      "notes": "Climatic categories U/HL/T/M/O/OM/V available (-60C to +50C operating range). Overall Axis-P range airflow up to 118,000 m3/h across sizes 400-1250mm."
+    },
+    {
+      "brand": "Blauberg",
+      "model": "Axis-P 1250-4D/30-5/30/AL",
+      "product_line": "Axis-P axial pressurisation (smoke makeup air) fan",
+      "source_file": "SMOKE_MAKEUP_FANS/Blauberg_Axis-P_Axis-FP_Pressurisation_Smoke_Catalogue.pdf",
+      "capacity_or_duty": {
+        "value": 1250,
+        "unit": "mm impeller",
+        "description": "Largest published Axis-P size, 4-pole"
+      },
+      "physical_data": {
+        "dimensions_mm": {},
+        "weight_kg": null
+      },
+      "electrical_data": {
+        "power_supply": "3~400V",
+        "motor_power_kW": 30
+      },
+      "performance_range": {
+        "rpm": 1720,
+        "blade_angle_deg": 30,
+        "static_pressure_Pa": 900,
+        "application": "Stairway/lift shaft/airlock pressurisation — supply of outdoor makeup air to prevent smoke ingress"
+      },
+      "notes": "Aluminium (AL) or aluminium-composite (PAG) impeller options. Companion Axis-FP smoke extraction fans (same catalogue) belong in SMOKE_EXHAUST_FANS if extracted separately."
+    }
+  ]
+}

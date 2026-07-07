@@ -41,7 +41,12 @@
     {
       "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
       "unit_no": "VAV-04",
-      "qty": 24,
+      "qty": 7,
+      "apply_by": "M-UNIT NO.",
+      "apply_target": "type",
+      "family_type": "VAV-04",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
       "write_fields": {
         "FLOW RATE (L/S) - MAX": 118,
         "FLOW RATE (L/S) - MIN": 30,
@@ -65,8 +70,43 @@
     },
     {
       "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
+      "unit_no": "VAV-05",
+      "qty": 2,
+      "apply_by": "M-UNIT NO.",
+      "apply_target": "type",
+      "family_type": "VAV-05",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
+      "write_fields": {
+        "FLOW RATE (L/S) - MAX": 165,
+        "FLOW RATE (L/S) - MIN": 23,
+        "INLET DIA. (MM)": 125,
+        "PRESSURE DROP (Pa)": 100,
+        "MAX DBA": 24,
+        "V": 230,
+        "PH": 1,
+        "HZ": 60
+      },
+      "catalogue": {
+        "brand": "TROX",
+        "model": "TVE 125",
+        "nominal_diameter_mm": 125
+      },
+      "do_not_write": [
+        "UNIT NO.",
+        "QTY.",
+        "REMARKS"
+      ]
+    },
+    {
+      "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
       "unit_no": "VAV-06",
-      "qty": 7,
+      "qty": 58,
+      "apply_by": "M-UNIT NO.",
+      "apply_target": "type",
+      "family_type": "VAV-06",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
       "write_fields": {
         "FLOW RATE (L/S) - MAX": 185,
         "FLOW RATE (L/S) - MIN": 35,
@@ -91,7 +131,12 @@
     {
       "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
       "unit_no": "VAV-08",
-      "qty": 3,
+      "qty": 110,
+      "apply_by": "M-UNIT NO.",
+      "apply_target": "type",
+      "family_type": "VAV-08",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
       "write_fields": {
         "FLOW RATE (L/S) - MAX": 250,
         "FLOW RATE (L/S) - MIN": 35,
@@ -116,7 +161,12 @@
     {
       "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
       "unit_no": "VAV-10",
-      "qty": 33,
+      "qty": 102,
+      "apply_by": "M-UNIT NO.",
+      "apply_target": "type",
+      "family_type": "VAV-10",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
       "write_fields": {
         "FLOW RATE (L/S) - MAX": 472,
         "FLOW RATE (L/S) - MIN": 50,
@@ -141,7 +191,12 @@
     {
       "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
       "unit_no": "VAV-12",
-      "qty": 110,
+      "qty": 33,
+      "apply_by": "M-UNIT NO.",
+      "apply_target": "type",
+      "family_type": "VAV-12",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
       "write_fields": {
         "FLOW RATE (L/S) - MAX": 755,
         "FLOW RATE (L/S) - MIN": 78,
@@ -166,7 +221,12 @@
     {
       "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
       "unit_no": "VAV-14",
-      "qty": 102,
+      "qty": 14,
+      "apply_by": "M-UNIT NO.",
+      "apply_target": "type",
+      "family_type": "VAV-14",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
       "write_fields": {
         "FLOW RATE (L/S) - MAX": 1090,
         "FLOW RATE (L/S) - MIN": 113,
@@ -191,7 +251,12 @@
     {
       "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
       "unit_no": "VAV-16",
-      "qty": 33,
+      "qty": 1,
+      "apply_by": "M-UNIT NO.",
+      "apply_target": "type",
+      "family_type": "VAV-16",
+      "match_parameter": "M-UNIT NO.",
+      "match_parameter_id": 1010633,
       "write_fields": {
         "FLOW RATE (L/S) - MAX": 1463,
         "FLOW RATE (L/S) - MIN": 158,
@@ -206,31 +271,6 @@
         "brand": "TROX",
         "model": "TVE 350",
         "nominal_diameter_mm": 350
-      },
-      "do_not_write": [
-        "UNIT NO.",
-        "QTY.",
-        "REMARKS"
-      ]
-    },
-    {
-      "schedule": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
-      "unit_no": "VAV-18",
-      "qty": 14,
-      "write_fields": {
-        "FLOW RATE (L/S) - MAX": 1930,
-        "FLOW RATE (L/S) - MIN": 208,
-        "INLET DIA. (MM)": 400,
-        "PRESSURE DROP (Pa)": 100,
-        "MAX DBA": 24,
-        "V": 230,
-        "PH": 1,
-        "HZ": 60
-      },
-      "catalogue": {
-        "brand": "TROX",
-        "model": "TVE 400",
-        "nominal_diameter_mm": 400
       },
       "do_not_write": [
         "UNIT NO.",

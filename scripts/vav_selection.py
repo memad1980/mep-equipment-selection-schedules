@@ -59,29 +59,40 @@ def fill_vav_schedule(
 ) -> list[dict[str, Any]]:
     """
     Fill highlighted schedule cells only (cols C–J).
-    UNIT NO. and QTY. come from Revit export or are counted from spaces — never overwritten on apply.
+    Option 1: M-UNIT NO. is the master key — export vav_schedule_rows from Revit audit.
+    UNIT NO. and QTY. come from Revit and are never overwritten on apply.
     """
     table = table or load_vav_table()
     by_unit = size_by_unit_no(table)
     schedule_name = table["schedule_name"]
+    param_map = table.get("revit_parameter_map") or {}
+    apply_mode = table.get("source_of_truth", "M-UNIT NO.")
     results: list[dict[str, Any]] = []
 
     exported_rows = equipment_input.get("vav_schedule_rows") or []
+    deprecated = table.get("deprecated_unit_nos") or {}
     if exported_rows:
         for row in exported_rows:
             unit_no = row["unit_no"]
+            if unit_no in deprecated:
+                unit_no = deprecated[unit_no]
             size = by_unit.get(unit_no)
             if not size:
                 results.append({
                     "unit_no": unit_no,
                     "status": "error",
-                    "message": f"Unknown VAV size {unit_no}",
+                    "message": f"No catalogue row for M-UNIT NO. {unit_no} — add to vav_size_table.json",
                 })
                 continue
             results.append({
                 "schedule": schedule_name,
                 "unit_no": unit_no,
                 "qty": row.get("qty"),
+                "apply_by": apply_mode,
+                "apply_target": table.get("apply_target", "type"),
+                "family_type": size.get("family_type"),
+                "match_parameter": "M-UNIT NO.",
+                "match_parameter_id": param_map.get("M-UNIT NO."),
                 "write_fields": schedule_fields_from_size(size),
                 "catalogue": size.get("catalogue_match"),
                 "do_not_write": table["columns_do_not_write"],
@@ -95,6 +106,9 @@ def fill_vav_schedule(
             "schedule": schedule_name,
             "unit_no": unit_no,
             "qty": qty,
+            "apply_by": apply_mode,
+            "match_parameter": "M-UNIT NO.",
+            "match_parameter_id": param_map.get("M-UNIT NO."),
             "write_fields": schedule_fields_from_size(size),
             "catalogue": size.get("catalogue_match"),
             "do_not_write": table["columns_do_not_write"],

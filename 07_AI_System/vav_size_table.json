@@ -1,6 +1,23 @@
 {
   "schedule_name": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
-  "description": "Master PI-VAV size rows — values for highlighted schedule columns C–J only. UNIT NO. (A) and QTY. (B) are read from Revit and not overwritten.",
+  "source_of_truth": "M-UNIT NO.",
+  "layer1_bim_standard": "07_AI_System/BIM_STANDARD_VAV_Layer1.md",
+  "type_map": "07_AI_System/vav_type_map.json",
+  "description": "Layer 1: one M-UNIT NO. per physical size. Catalogue on type params (family edit). Fill schedule cols C–J only.",
+  "family_name": "IMP_HV_VAV_Terminals-Single_Duct",
+  "apply_target": "type",
+  "apply_target_fallback": "instance",
+  "revit_parameter_map": {
+    "M-UNIT NO.": 1010633,
+    "FLOW RATE (L/S) - MAX": 1068472,
+    "FLOW RATE (L/S) - MIN": 1068473,
+    "INLET DIA. (MM)": 1068523,
+    "PRESSURE DROP (Pa)": 1068420,
+    "MAX DBA": 1068467,
+    "V": 1068429,
+    "PH": 1068430,
+    "HZ": 1068431
+  },
   "columns_write_only": [
     "FLOW RATE (L/S) - MAX",
     "FLOW RATE (L/S) - MIN",
@@ -12,9 +29,14 @@
     "HZ"
   ],
   "columns_do_not_write": ["UNIT NO.", "QTY.", "REMARKS"],
+  "deprecated_unit_nos": {
+    "VAV-17": "VAV-06"
+  },
   "sizes": [
     {
       "unit_no": "VAV-04",
+      "family_type": "VAV-04",
+      "family_type_legacy": "VAV-4",
       "flow_max_ls": 118,
       "flow_min_ls": 30,
       "inlet_dia_mm": 100,
@@ -26,9 +48,11 @@
       "catalogue_match": { "brand": "TROX", "model": "TVE 100", "nominal_diameter_mm": 100 }
     },
     {
-      "unit_no": "VAV-06",
-      "flow_max_ls": 185,
-      "flow_min_ls": 35,
+      "unit_no": "VAV-05",
+      "family_type": "VAV-05",
+      "family_type_legacy": "VAV-5",
+      "flow_max_ls": 165,
+      "flow_min_ls": 23,
       "inlet_dia_mm": 125,
       "pressure_drop_pa": 100,
       "max_dba": 24,
@@ -38,7 +62,24 @@
       "catalogue_match": { "brand": "TROX", "model": "TVE 125", "nominal_diameter_mm": 125 }
     },
     {
+      "unit_no": "VAV-06",
+      "family_type": "VAV-06",
+      "family_type_legacy": "VAV-6",
+      "flow_max_ls": 185,
+      "flow_min_ls": 35,
+      "inlet_dia_mm": 125,
+      "pressure_drop_pa": 100,
+      "max_dba": 24,
+      "voltage": 230,
+      "phase": 1,
+      "hz": 60,
+      "catalogue_match": { "brand": "TROX", "model": "TVE 125", "nominal_diameter_mm": 125 },
+      "notes": "Includes former VAV-17 instances (same physical size)"
+    },
+    {
       "unit_no": "VAV-08",
+      "family_type": "VAV-08",
+      "family_type_legacy": "VAV-8",
       "flow_max_ls": 250,
       "flow_min_ls": 35,
       "inlet_dia_mm": 150,
@@ -51,6 +92,8 @@
     },
     {
       "unit_no": "VAV-10",
+      "family_type": "VAV-10",
+      "family_type_legacy": "VAV-10",
       "flow_max_ls": 472,
       "flow_min_ls": 50,
       "inlet_dia_mm": 200,
@@ -63,6 +106,8 @@
     },
     {
       "unit_no": "VAV-12",
+      "family_type": "VAV-12",
+      "family_type_legacy": "VAV-12",
       "flow_max_ls": 755,
       "flow_min_ls": 78,
       "inlet_dia_mm": 250,
@@ -75,6 +120,8 @@
     },
     {
       "unit_no": "VAV-14",
+      "family_type": "VAV-14",
+      "family_type_legacy": "VAV-14",
       "flow_max_ls": 1090,
       "flow_min_ls": 113,
       "inlet_dia_mm": 300,
@@ -87,6 +134,8 @@
     },
     {
       "unit_no": "VAV-16",
+      "family_type": "VAV-16",
+      "family_type_legacy": "VAV-16",
       "flow_max_ls": 1463,
       "flow_min_ls": 158,
       "inlet_dia_mm": 350,
@@ -99,6 +148,8 @@
     },
     {
       "unit_no": "VAV-18",
+      "family_type": "VAV-18",
+      "family_type_legacy": null,
       "flow_max_ls": 1930,
       "flow_min_ls": 208,
       "inlet_dia_mm": 400,
@@ -107,7 +158,8 @@
       "voltage": 230,
       "phase": 1,
       "hz": 60,
-      "catalogue_match": { "brand": "TROX", "model": "TVE 400", "nominal_diameter_mm": 400 }
+      "catalogue_match": { "brand": "TROX", "model": "TVE 400", "nominal_diameter_mm": 400 },
+      "notes": "Catalogue reserve — add family type when required on project"
     }
   ]
 }

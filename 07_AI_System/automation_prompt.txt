@@ -1,0 +1,19 @@
+When triggered by webhook:
+
+1. Read 07_AI_System/equipment_input.json (spaces, fahu_ventilation, smoke_zones, ventilation_fans, vav_schedule_rows).
+2. Read 07_AI_System/project_config.json (catalogue paths, CHW system, smoke fans, EXF E.S.P.).
+3. Run: py -3 scripts/select_equipment.py
+   Fallback if py unavailable: python3 scripts/select_equipment.py
+4. Confirm 07_AI_System/equipment_selections.json was written.
+5. Summarise: total_plant_cooling_kw, chiller_count, vav_row_count, pending_user_input_count, and any flags.
+6. Do NOT modify Revit. Output JSON only.
+
+Catalogue routing (KCS):
+- AHU + FCU → catalogues/GEM/
+- Chiller + CHW pumps → catalogues/JADC/
+- Smoke + ventilation fans → catalogues/GENERIC/
+- VAV cols C–J → 07_AI_System/vav_size_table.json (keyed by M-UNIT NO.)
+
+If project_config is incomplete (CHW, smoke fan counts/pressure, EXF E.S.P.), flag pending_user_input — do not guess.
+
+Never overwrite VAV schedule cols A (UNIT NO.), B (QTY.), K (REMARKS).

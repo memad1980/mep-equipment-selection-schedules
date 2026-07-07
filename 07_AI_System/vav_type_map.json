@@ -1,0 +1,32 @@
+{
+  "family_name": "IMP_HV_VAV_Terminals-Single_Duct",
+  "description": "Layer 1 — map Revit family type name to standard M-UNIT NO. / schedule UNIT NO.",
+  "normalize_format": "VAV-{size:02d} for sizes 4-9; VAV-10+ unchanged",
+  "type_to_unit_no": {
+    "VAV-4": "VAV-04",
+    "VAV-5": "VAV-05",
+    "VAV-6": "VAV-06",
+    "VAV-8": "VAV-08",
+    "VAV-10": "VAV-10",
+    "VAV-12": "VAV-12",
+    "VAV-14": "VAV-14",
+    "VAV-16": "VAV-16",
+    "VAV-04": "VAV-04",
+    "VAV-05": "VAV-05",
+    "VAV-06": "VAV-06",
+    "VAV-08": "VAV-08"
+  },
+  "deprecated_unit_nos": {
+    "VAV-17": "VAV-06"
+  },
+  "revit_type_ids_kcs": {
+    "7130565": { "type_name": "VAV-4", "standard_unit_no": "VAV-04" },
+    "7130567": { "type_name": "VAV-5", "standard_unit_no": "VAV-05" },
+    "7130569": { "type_name": "VAV-6", "standard_unit_no": "VAV-06" },
+    "7130571": { "type_name": "VAV-8", "standard_unit_no": "VAV-08" },
+    "7130573": { "type_name": "VAV-10", "standard_unit_no": "VAV-10" },
+    "7130575": { "type_name": "VAV-12", "standard_unit_no": "VAV-12" },
+    "7130577": { "type_name": "VAV-14", "standard_unit_no": "VAV-14" },
+    "7130579": { "type_name": "VAV-16", "standard_unit_no": "VAV-16" }
+  }
+}

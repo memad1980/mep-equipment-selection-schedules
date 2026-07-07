@@ -1,0 +1,19 @@
+{
+  "project": "KCS-MZA-ZZ-M3-HV-MDL-01001_Revit Cooling Load_detached_memad6M9J7",
+  "exported": "2026-07-07",
+  "source_of_truth": "M-UNIT NO.",
+  "layer1": true,
+  "family": "IMP_HV_VAV_Terminals-Single_Duct",
+  "schedule_name": "SCHEDULE OF PRESSURE INDEPENDENT VARIABLE AIR VOLUME (VAV) BOXES",
+  "vav_schedule_rows": [
+    { "unit_no": "VAV-04", "qty": 7 },
+    { "unit_no": "VAV-05", "qty": 2 },
+    { "unit_no": "VAV-06", "qty": 58 },
+    { "unit_no": "VAV-08", "qty": 110 },
+    { "unit_no": "VAV-10", "qty": 102 },
+    { "unit_no": "VAV-12", "qty": 33 },
+    { "unit_no": "VAV-14", "qty": 14 },
+    { "unit_no": "VAV-16", "qty": 1 }
+  ],
+  "flags": []
+}

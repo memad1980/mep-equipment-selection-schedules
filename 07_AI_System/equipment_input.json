@@ -35,13 +35,44 @@
     }
   ],
   "vav_schedule_rows": [
-    { "unit_no": "VAV-04", "qty": 24 },
-    { "unit_no": "VAV-06", "qty": 7 },
-    { "unit_no": "VAV-08", "qty": 3 },
-    { "unit_no": "VAV-10", "qty": 33 },
-    { "unit_no": "VAV-12", "qty": 110 },
-    { "unit_no": "VAV-14", "qty": 102 },
-    { "unit_no": "VAV-16", "qty": 33 },
-    { "unit_no": "VAV-18", "qty": 14 }
+    {
+      "unit_no": "VAV-04",
+      "qty": 7
+    },
+    {
+      "unit_no": "VAV-05",
+      "qty": 2
+    },
+    {
+      "unit_no": "VAV-06",
+      "qty": 58
+    },
+    {
+      "unit_no": "VAV-08",
+      "qty": 110
+    },
+    {
+      "unit_no": "VAV-10",
+      "qty": 102
+    },
+    {
+      "unit_no": "VAV-12",
+      "qty": 33
+    },
+    {
+      "unit_no": "VAV-14",
+      "qty": 14
+    },
+    {
+      "unit_no": "VAV-16",
+      "qty": 1
+    }
+  ],
+  "vav_source_of_truth": "M-UNIT NO.",
+  "vav_flags": [
+    {
+      "status": "pending_user_input",
+      "message": "25 VAV instances (family type VAV-6) have empty M-UNIT NO. \u2014 assign tags before schedule apply."
+    }
   ]
 }
